@@ -1,93 +1,216 @@
 <%- include('partials/header') %>
 <main id="main" class="container page-content guide-page">
-  <p class="eyebrow">Hướng dẫn sử dụng</p>
-  <h1>Bắt đầu cùng Hutao-Chan</h1>
-  <p class="lead">Mời bot vào máy chủ, bật tính năng bạn thích và cùng bạn bè lên cấp.</p>
+  <p class="eyebrow">Cẩm nang người dùng</p>
+  <h1>Hành trình trải nghiệm cùng Hutao-Chan</h1>
+  <p class="lead">Chào mừng bạn! Hãy cùng biến máy chủ Discord thành một cộng đồng ấm áp, nơi mỗi tin nhắn và giờ phút trò chuyện đều được ghi dấu xứng đáng.</p>
 
-  <div class="actions guide-actions"><a class="button primary" href="<%= inviteUrl %>">Mời bot vào máy chủ ↗</a><a class="button secondary" href="/servers">Quản lý máy chủ →</a></div>
+  <div class="actions guide-actions">
+    <a class="button primary" href="<%= inviteUrl %>">Mời bot vào máy chủ ↗</a>
+    <a class="button secondary" href="/servers">Quản lý máy chủ →</a>
+  </div>
+
   <div class="docs-layout">
     <aside class="sidebar docs-nav" aria-label="Mục lục hướng dẫn">
-      <a href="#bat-dau">Thêm bot vào máy chủ</a>
-      <a href="#chao-don">Chào đón &amp; Tạm biệt</a>
-      <a href="#level">Cấp độ và phần thưởng</a>
-      <a href="#lenh">Các lệnh hay dùng</a>
-      <a href="#faq">Câu hỏi thường gặp</a>
-      <a href="#meo-hay">Cài đặt thường dùng</a>
+      <div class="sidebar-header"><span class="sidebar-title">MỤC LỤC HƯỚNG DẪN</span></div>
+      <a href="#bat-dau"><span class="tab-icon">✦</span><span>Thêm bot vào máy chủ</span></a>
+      <a href="#chao-don"><span class="tab-icon">✿</span><span>Chào đón &amp; Tạm biệt</span></a>
+      <a href="#level"><span class="tab-icon">✧</span><span>Cấp độ và phần thưởng</span></a>
+      <a href="#lenh"><span class="tab-icon">⌘</span><span>Các lệnh hay dùng</span></a>
+      <a href="#faq"><span class="tab-icon">◇</span><span>Câu hỏi thường gặp</span></a>
+      <a href="#meo-hay"><span class="tab-icon">↗</span><span>Cài đặt thường dùng</span></a>
     </aside>
+
     <div class="docs-body">
+      <!-- 01. Bắt đầu nhanh -->
       <section id="bat-dau" class="guide-section">
         <h2>Thêm bot vào máy chủ</h2>
-        <ol class="setup-steps">
-          <li><h3>Mời bot</h3><p>Bấm <strong>Mời bot vào máy chủ</strong>, chọn máy chủ của bạn trên Discord rồi xác nhận các quyền được yêu cầu.</p></li>
-          <li><h3>Đăng nhập bằng Discord</h3><p>Bấm <strong>Đăng nhập Discord</strong> ở đầu trang và chọn <strong>Ủy quyền</strong>. Dùng tài khoản bạn đang quản lý máy chủ.</p></li>
-          <li><h3>Chọn máy chủ để cài đặt</h3><p>Mở <strong>Máy chủ của tôi</strong>, chọn <strong>Quản lý máy chủ</strong>. Bật tính năng bạn muốn dùng rồi bấm <strong>Lưu thay đổi</strong>.</p></li>
-        </ol>
-        <details class="inline-help"><summary>Không tìm thấy máy chủ của bạn?</summary><p>Bạn cần quyền <strong>Quản lý máy chủ</strong> hoặc <strong>Quản trị viên</strong>. Nếu chưa có, nhờ chủ máy chủ cấp quyền hoặc cài đặt giúp.</p></details>
-        <p>Ngay khi bot tham gia, thành viên có thể trò chuyện để nhận điểm. Bạn có thể bật lời chào và thêm phần thưởng sau.</p>
+        <p>Hutao-Chan được thiết kế để bạn và cộng đồng có thể sử dụng ngay lập tức mà không cần bất kỳ thao tác kỹ thuật phức tạp nào.</p>
+        <ul class="setup-steps">
+          <li>
+            <h3>1. Mời bot vào máy chủ</h3>
+            <p>Bấm nút <strong>Mời bot vào máy chủ</strong> ở đầu trang, chọn máy chủ Discord của bạn rồi xác nhận các quyền được yêu cầu. Bot sẽ tự động tham gia ngay sau đó.</p>
+          </li>
+          <li>
+            <h3>2. Đăng nhập bằng Discord</h3>
+            <p>Bấm <strong>Đăng nhập Discord</strong> ở góc trang và chọn <strong>Ủy quyền</strong>. Sử dụng đúng tài khoản bạn đang quản lý máy chủ để hệ thống tự nhận diện các server của bạn.</p>
+          </li>
+          <li>
+            <h3>3. Chọn máy chủ và bắt đầu cài đặt</h3>
+            <p>Mở <strong>Máy chủ của tôi</strong>, chọn <strong>Quản lý máy chủ</strong>. Bật những tính năng bạn yêu thích, tùy chỉnh theo ý muốn rồi bấm <strong>Lưu thay đổi</strong>.</p>
+          </li>
+        </ul>
+        <details class="inline-help">
+          <summary>Không tìm thấy máy chủ của bạn trong danh sách?</summary>
+          <p>Bạn cần có quyền <strong>Quản lý máy chủ</strong> hoặc quyền <strong>Quản trị viên</strong> trên Discord. Nếu bạn là thành viên, hãy nhờ chủ máy chủ cấp quyền hoặc hỗ trợ cài đặt giúp.</p>
+        </details>
+        <p>Ngay khi bot vừa tham gia, các thành viên đã có thể bắt đầu nhắn tin và đàm thoại để tích lũy điểm kinh nghiệm. Bạn có thể bật lời chào mừng và tạo các mốc vai trò thưởng bất cứ lúc nào.</p>
       </section>
 
+      <!-- 02. Chào đón & Tạm biệt -->
       <section id="chao-don" class="guide-section">
         <h2>Chào đón &amp; Tạm biệt</h2>
+        <p>Ấn tượng ban đầu luôn để lại cảm xúc khó quên! Hutao-Chan giúp bạn gửi lời chào thân tình đến từng người bạn mới, cũng như lời tạm biệt lưu luyến khi ai đó rời đi.</p>
+        
+        <h3>Các bước thiết lập lời chào:</h3>
         <ol class="steps">
-          <li>Trong trang quản lý, chọn <strong>Chào đón &amp; Tạm biệt</strong>.</li>
-          <li>Bật <strong>Chào mừng thành viên mới</strong>, rồi chọn kênh nhận lời chào, chẳng hạn <strong>#chào-mừng</strong>.</li>
-          <li>Viết nội dung bạn thích. Dùng các nút <strong>Gắn thẻ thành viên</strong>, <strong>Tên máy chủ</strong> để bot tự điền thông tin khi gửi.</li>
-          <li>Xem lời chào mẫu bên dưới. Chọn <strong>Gửi trong khung nổi bật</strong> nếu muốn tin nhắn có khung màu.</li>
-          <li>Bấm <strong>Lưu thay đổi</strong>. Bot sẽ gửi lời chào khi có người mới tham gia.</li>
+          <li>Trong trang quản lý máy chủ, chọn mục <strong>Chào đón &amp; Tạm biệt</strong>.</li>
+          <li>Bật công tắc <strong>Chào mừng thành viên mới</strong>, rồi chọn kênh nhận lời chào (chẳng hạn <strong>#chào-mừng</strong> hay <strong>#sảnh-chờ</strong>).</li>
+          <li>Viết nội dung bạn yêu thích. Bạn có thể bấm các nút chèn thông tin tự động thông minh:
+            <ul>
+              <li><code>{user}</code>: Gắn thẻ (mention) thành viên mới để người ấy nhận thông báo vui vẻ.</li>
+              <li><code>{username}</code>: Tên hiển thị dạng chữ của thành viên mới (không làm phiền ping).</li>
+              <li><code>{server}</code>: Tên máy chủ Discord của bạn.</li>
+              <li><code>{memberCount}</code>: Thứ tự thành viên hiện tại (ví dụ: thành viên thứ 200).</li>
+            </ul>
+          </li>
+          <li>Xem trước tin nhắn mẫu bên dưới. Tích chọn <strong>Gửi trong khung nổi bật</strong> nếu muốn tin nhắn có khung màu đỏ bỉ ngạn sang trọng.</li>
+          <li>Bấm <strong>Lưu thay đổi</strong>. Bot sẽ tự động gửi lời chào mỗi khi có người mới tham gia.</li>
         </ol>
-        <div class="message-example" aria-label="Ví dụ tin nhắn trên Discord"><img src="/assets/favicon.svg" alt="" width="40" height="40"><div><div class="message-author"><strong>Hutao-Chan</strong><span>Ứng dụng</span><small>Lời chào mẫu</small></div><p>Chào <strong>@Minh</strong>, mừng bạn đến với <strong>Quán Trà Nhỏ</strong>! Cùng vào kênh trò chuyện làm quen nhé.</p></div></div>
-        <p>Muốn gửi lời tạm biệt khi có người rời đi? Làm tương tự ở phần <strong>Tạm biệt thành viên rời máy chủ</strong>. Bạn có thể chọn một kênh khác cho lời tạm biệt.</p>
+
+        <div class="message-example" aria-label="Ví dụ tin nhắn trên Discord">
+          <img src="/assets/favicon.svg" alt="" width="40" height="40">
+          <div>
+            <div class="message-author"><strong>Hutao-Chan</strong><span>Ứng dụng</span><small>Lời chào mẫu</small></div>
+            <p>Chào <strong>@Minh</strong>, mừng bạn đến với <strong>Quán Trà Nhỏ</strong>! Bạn là thành viên thứ <strong>#150</strong>. Cùng vào kênh trò chuyện làm quen nhé~</p>
+          </div>
+        </div>
+
+        <p>Muốn gửi lời tạm biệt khi có người rời đi? Bạn chỉ cần làm tương tự ở phần <strong>Tạm biệt thành viên rời máy chủ</strong> và có thể chọn một kênh riêng cho lời tạm biệt.</p>
       </section>
 
+      <!-- 03. Cấp độ và phần thưởng -->
       <section id="level" class="guide-section">
         <h2>Cấp độ và phần thưởng</h2>
+        <p>Điểm kinh nghiệm (còn gọi là <strong>XP</strong>) giúp ghi dấu sự gắn bó của từng thành viên. Tích lũy đủ điểm, thành viên sẽ tự động thăng cấp và nhận các vai trò vinh dự.</p>
+
         <dl class="xp-rules">
-          <div><dt>Tin nhắn</dt><dd><strong>10–15 điểm mỗi lần</strong><span>Mặc định chờ 30 giây giữa hai lần nhận điểm.</span></dd></div>
-          <div><dt>Phòng thoại</dt><dd><strong>2 điểm mỗi phút</strong><span>Cần ít nhất hai người hợp lệ, không tắt mic hoặc tai nghe.</span></dd></div>
+          <div>
+            <dt>Tin nhắn</dt>
+            <dd>
+              <strong>10–15 điểm mỗi lần</strong>
+              <span>Mặc định chờ 30 giây giữa hai lần nhận điểm để chống spam và giữ không gian trò chuyện tự nhiên.</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Phòng thoại</dt>
+            <dd>
+              <strong>2 điểm mỗi phút</strong>
+              <span>Cần ít nhất hai người cùng tham gia đàm thoại, không tự tắt mic hoặc tai nghe và không ở kênh chờ vắng mặt.</span>
+            </dd>
+          </div>
         </dl>
-        <p>Điểm kinh nghiệm còn được gọi là <strong>XP</strong>. Tích lũy đủ điểm, thành viên sẽ lên cấp. Mỗi máy chủ có điểm và bảng xếp hạng riêng.</p>
-        <h3>Trao vai trò khi thành viên đạt một cấp độ</h3>
+
+        <p>Mỗi máy chủ có điểm số và bảng xếp hạng độc lập hoàn toàn. Hoạt động tại máy chủ này sẽ không ảnh hưởng đến cấp độ ở máy chủ khác.</p>
+
+        <h3>Trao vai trò khi thành viên đạt một cấp độ:</h3>
         <ol class="steps">
-          <li>Tạo sẵn vai trò trên Discord, chẳng hạn <strong>Thành viên tích cực</strong>.</li>
-          <li>Trong trang quản lý, mở <strong>Phần thưởng vai trò</strong> và bấm <strong>Thêm phần thưởng</strong>.</li>
-          <li>Nhập cấp độ cần đạt, ví dụ <strong>5</strong>, rồi chọn vai trò bạn vừa tạo.</li>
-          <li>Bấm <strong>Lưu thay đổi</strong>. Vai trò sẽ được cập nhật khi thành viên nhận điểm lần tiếp theo.</li>
+          <li>Tạo sẵn vai trò trên Discord, chẳng hạn <code>Thành viên tích cực</code> hay <code>Kỳ cựu</code>.</li>
+          <li>Trong trang quản lý, mở <strong>Phần thưởng vai trò</strong> và bấm <strong>+ Thêm phần thưởng</strong>.</li>
+          <li>Nhập cấp độ cần đạt (ví dụ: cấp 5), rồi chọn vai trò bạn vừa tạo từ danh sách.</li>
+          <li>Bấm <strong>Lưu thay đổi</strong>. Vai trò sẽ được tự động trao khi thành viên nhận điểm lần tiếp theo.</li>
         </ol>
-        <h3>Chọn cách giữ phần thưởng</h3>
-        <p><strong>Giữ tất cả vai trò đã đạt:</strong> thành viên nhận thêm vai trò mới và giữ các vai trò thưởng cũ.</p>
-        <p><strong>Chỉ giữ vai trò thưởng cao nhất:</strong> khi đạt mốc mới, bot thay vai trò thưởng cũ bằng vai trò mới. Cách này cần có ít nhất một phần thưởng.</p>
-        <details class="inline-help"><summary>Thành viên chưa nhận được vai trò?</summary><p>Mở <strong>Cài đặt máy chủ → Vai trò</strong> trên Discord. Đặt vai trò Hutao-Chan trên các vai trò thưởng và cấp quyền <strong>Quản lý vai trò</strong> cho bot.</p></details>
+
+        <h3>Chọn cách giữ phần thưởng:</h3>
+        <p><strong>Giữ tất cả vai trò đã đạt (Unlimited Mode):</strong> Thành viên nhận thêm vai trò mới và vẫn giữ nguyên các vai trò thưởng cũ. Càng lên cấp cao càng sưu tập được nhiều vai trò tích lũy.</p>
+        <p><strong>Chỉ giữ vai trò thưởng cao nhất (Role Mapping Mode):</strong> Khi đạt mốc mới, bot sẽ đổi sang vai trò cao nhất và gỡ vai trò cũ. Cách này giúp danh sách vai trò luôn gọn gàng và tôn vinh cấp bậc cao nhất.</p>
+
+        <details class="inline-help">
+          <summary>Thành viên chưa nhận được vai trò?</summary>
+          <p>Mở <strong>Cài đặt máy chủ → Vai trò</strong> trên Discord. Kéo vai trò <strong>Hutao-Chan</strong> nằm phía trên các vai trò thưởng muốn trao và cấp quyền <strong>Quản lý vai trò</strong> cho bot.</p>
+        </details>
       </section>
 
+      <!-- 04. Các lệnh hay dùng -->
       <section id="lenh" class="guide-section">
         <h2>Các lệnh hay dùng</h2>
-        <p>Mở kênh trò chuyện trong máy chủ, gõ dấu <strong>/</strong>, chọn Hutao-Chan rồi chọn lệnh bạn muốn dùng.</p>
+        <p>Mở kênh trò chuyện trong máy chủ, gõ dấu <strong>/</strong>, chọn biểu tượng Hutao-Chan rồi chọn lệnh bạn muốn sử dụng.</p>
+
         <div class="command-guide">
-          <article><span class="command-name">/rank</span><div><h3>Xem cấp độ của bạn</h3><p>Bot gửi thông tin cấp độ, điểm, thứ hạng và thanh tiến độ XP có màu ngay trong tin nhắn. Muốn xem của bạn khác, chọn người đó ở mục <strong>user</strong> trước khi gửi lệnh.</p></div></article>
-          <article><span class="command-name">/profile</span><div><h3>Hồ sơ và huy hiệu</h3><p>Xem huy hiệu Tân binh, Chăm trò chuyện, Cú đêm, các mốc voice và Quán quân. Lượt chat hợp lệ áp dụng thời gian chờ nhận điểm. Huy hiệu giữ nguyên khi sang mùa mới; chọn <strong>user</strong> để xem bạn khác.</p></div></article>
-          <article><span class="command-name">/leaderboard</span><div><h3>Xem ai đang dẫn đầu</h3><p>Bảng tổng xếp theo vai trò rồi theo điểm trong cùng bậc. Chọn <strong>period:week</strong> hoặc <strong>period:month</strong> để đua theo XP kiếm được trong kỳ, mỗi trang 10 người. Tuần bắt đầu thứ Hai, tháng bắt đầu ngày 1 theo giờ Việt Nam. Chọn <strong>season</strong> dạng YYYY-MM-DD để xem mùa cũ. XP tổng và cấp độ được giữ nguyên.</p></div></article>
-          <article><span class="command-name">/games</span><div><h3>Chọn game của bạn</h3><p>Chọn toàn bộ game muốn giữ role trong menu; bỏ chọn để gỡ role game. Người quản lý bật tính năng, đặt tên game và chọn role tương ứng trong mục <strong>Role game</strong> trên dashboard. Sau khi lưu có thể đăng bảng chọn vào một kênh chung.</p></div></article>
-          <article><span class="command-name">/help</span><div><h3>Xem trợ giúp nhanh</h3><p>Xem danh sách lệnh, cách nhận điểm hiện tại và đường dẫn đến trang quản lý.</p></div></article>
+          <article>
+            <span class="command-name">/rank</span>
+            <div>
+              <h3>Xem cấp độ của bạn</h3>
+              <p>Bot gửi thông tin cấp độ, điểm tích lũy, thứ hạng máy chủ và thanh tiến độ XP rực rỡ ngay trong tin nhắn. Muốn xem của bạn khác, chọn người đó ở mục <strong>user</strong> trước khi gửi lệnh.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/profile</span>
+            <div>
+              <h3>Hồ sơ và huy hiệu thành tựu</h3>
+              <p>Mở tủ huy hiệu vinh danh: Tân binh, Chăm trò chuyện, Cú đêm, Tri kỷ voice và Quán quân mùa giải. Huy hiệu được lưu giữ vĩnh viễn; bạn có thể chọn <strong>user</strong> để ngắm bộ sưu tập của bạn bè.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/leaderboard</span>
+            <div>
+              <h3>Xem ai đang dẫn đầu</h3>
+              <p>Mở Bảng Vàng Top 10 của máy chủ. Bạn có thể chọn <strong>period:week</strong> (đua top tuần từ thứ Hai) hoặc <strong>period:month</strong> (đua top tháng từ ngày 1) để theo dõi các cuộc đua thứ hạng sôi nổi.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/games</span>
+            <div>
+              <h3>Chọn game yêu thích</h3>
+              <p>Mở menu tự phục vụ để chọn các tựa game bạn đang chơi (Genshin, Honkai, LoL, Valorant...), giúp bạn bè dễ dàng tìm thấy đồng đội. Quản trị viên có thể thiết lập danh sách game trên web và đăng bảng chọn cố định vào kênh chung.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/help</span>
+            <div>
+              <h3>Xem trợ giúp nhanh</h3>
+              <p>Nhận ngay bản cẩm nang thân thiện, giải thích ý nghĩa các câu lệnh, mức điểm kinh nghiệm hiện hành của máy chủ và đường dẫn đến trang quản lý.</p>
+            </div>
+          </article>
         </div>
-        <p>Người có quyền quản lý máy chủ còn dùng được <strong>/setup</strong> để cài đặt ngay trong Discord. Bạn cũng có thể thực hiện các cài đặt đó bằng các nút trên trang quản lý.</p>
+
+        <p>Người có quyền quản lý máy chủ còn dùng được lệnh <strong>/setup</strong> để tinh chỉnh nhanh cấu hình ngay trong Discord. Bạn cũng có thể thực hiện mọi cài đặt đó một cách trực quan trên trang quản lý Web.</p>
       </section>
 
+      <!-- 05. Câu hỏi thường gặp -->
       <section id="faq" class="guide-section">
         <h2>Câu hỏi thường gặp</h2>
-        <details><summary>Tôi bấm đăng nhập nhưng chưa vào được, phải làm sao?</summary><p>Đóng các tab đăng nhập cũ, quay lại trang chủ rồi bấm <strong>Đăng nhập Discord</strong> một lần nữa. Nhớ chọn <strong>Ủy quyền</strong> và cho phép trình duyệt lưu cookie. Nếu vẫn gặp lỗi, hãy báo cho người quản lý Hutao-Chan.</p></details>
-        <details><summary>Vì sao bot chưa gửi lời chào?</summary><p>Kiểm tra đã bật lời chào, chọn đúng kênh và bấm <strong>Lưu thay đổi</strong>. Trong quyền của kênh đó, cho phép Hutao-Chan <strong>Xem kênh</strong>, <strong>Gửi tin nhắn</strong> và <strong>Nhúng liên kết</strong> nếu dùng khung nổi bật. Lời chào được gửi khi có thành viên mới tham gia.</p></details>
-        <details><summary>Nhắn tin liên tục có được thêm điểm không?</summary><p>Không phải tin nhắn nào cũng có điểm. Mặc định, bot chờ <strong>30 giây</strong> giữa hai lần cộng điểm cho cùng một người. Kênh hoặc vai trò được người quản lý loại trừ cũng không được tính điểm.</p></details>
-        <details><summary>Tôi ở phòng thoại nhưng không nhận điểm?</summary><p>Cần có ít nhất hai người đủ điều kiện cùng trò chuyện. Bot không tính người tắt mic, tắt tai nghe, bị máy chủ tắt tiếng hoặc ở kênh chờ vắng mặt. Bạn cần tham gia đủ một phút hợp lệ; thời gian bot ngoại tuyến không được cộng bù.</p></details>
-        <details><summary>Bot tạm ngừng có làm mất cấp độ không?</summary><p>Cấp độ và số điểm đã lưu vẫn được giữ khi bot khởi động lại. Bot sẽ tiếp tục ghi nhận hoạt động sau khi kết nối trở lại.</p></details>
-        <details><summary>Đặt lại cài đặt có xóa điểm của thành viên không?</summary><p>Không. Thao tác này chỉ đưa các cài đặt về mặc định. Điểm, cấp độ và các vai trò đã trao vẫn được giữ.</p></details>
+        <details>
+          <summary>Tôi bấm đăng nhập nhưng chưa vào được, phải làm sao?</summary>
+          <p>Đóng các tab đăng nhập cũ, quay lại trang chủ rồi bấm <strong>Đăng nhập Discord</strong> một lần nữa. Nhớ chọn <strong>Ủy quyền</strong> và cho phép trình duyệt lưu cookie. Nếu vẫn gặp lỗi, hãy báo cho người quản lý Hutao-Chan.</p>
+        </details>
+        <details>
+          <summary>Vì sao bot chưa gửi lời chào?</summary>
+          <p>Kiểm tra bạn đã bật công tắc chào mừng, chọn đúng kênh và bấm <strong>Lưu thay đổi</strong>. Trong quyền của kênh đó, cho phép Hutao-Chan <strong>Xem kênh</strong>, <strong>Gửi tin nhắn</strong> và <strong>Nhúng liên kết</strong> nếu dùng khung nổi bật. Lời chào được gửi khi có thành viên mới tham gia.</p>
+        </details>
+        <details>
+          <summary>Nhắn tin liên tục có được thêm điểm không?</summary>
+          <p>Không phải tin nhắn nào cũng có điểm. Mặc định, bot chờ <strong>30 giây</strong> giữa hai lần cộng điểm cho cùng một người. Kênh hoặc vai trò được người quản lý loại trừ cũng không được tính điểm.</p>
+        </details>
+        <details>
+          <summary>Tôi ở phòng thoại nhưng không nhận điểm?</summary>
+          <p>Cần có ít nhất hai người đủ điều kiện cùng trò chuyện. Bot không tính người tắt mic, tắt tai nghe, bị máy chủ tắt tiếng hoặc ở kênh chờ vắng mặt. Bạn cần tham gia đủ một phút hợp lệ; thời gian bot ngoại tuyến không được cộng bù.</p>
+        </details>
+        <details>
+          <summary>Bot tạm ngừng có làm mất cấp độ không?</summary>
+          <p>Cấp độ và số điểm đã lưu vẫn được giữ nguyên vẹn khi bot khởi động lại. Bot sẽ tiếp tục ghi nhận hoạt động ngay sau khi kết nối trở lại.</p>
+        </details>
+        <details>
+          <summary>Đặt lại cài đặt có xóa điểm của thành viên không?</summary>
+          <p>Không. Thao tác này chỉ đưa các cài đặt về mặc định ban đầu. Toàn bộ điểm số, cấp độ và các vai trò đã trao cho thành viên vẫn được bảo lưu trọn vẹn.</p>
+        </details>
       </section>
 
+      <!-- 06. Cài đặt thường dùng -->
       <section id="meo-hay" class="guide-section">
         <h2>Cài đặt thường dùng</h2>
-        <h3>Dành một kênh riêng để chúc mừng lên cấp</h3><p>Tạo kênh như <strong>#vinh-danh</strong>, sau đó chọn kênh này trong mục <strong>Kênh thông báo</strong>. Các thông báo sẽ không làm gián đoạn cuộc trò chuyện chính.</p>
-        <h3>Bỏ qua kênh không cần tính điểm</h3><p>Vào <strong>Tùy chọn khác</strong>, đánh dấu các kênh hoặc vai trò không tính điểm, rồi bấm <strong>Lưu thay đổi</strong>.</p>
-        <h3>Bắt đầu với ít phần thưởng</h3><p>Bạn có thể thử các mốc cấp 5, 10 và 20 với tên vai trò phù hợp với cộng đồng. Thêm các mốc mới bất cứ lúc nào bạn muốn.</p>
-        <div class="actions"><a class="button primary" href="/servers">Mở máy chủ của tôi →</a><a class="button secondary" href="#bat-dau">Xem lại cách bắt đầu ↑</a></div>
+        <h3>Dành một kênh riêng để chúc mừng lên cấp</h3>
+        <p>Tạo một kênh chuyên biệt như <strong>#vinh-danh</strong> hay <strong>#lên-cấp</strong>, sau đó chọn kênh này trong mục <strong>Kênh thông báo</strong> trên web. Các thông báo thăng hạng sẽ không làm gián đoạn cuộc trò chuyện ở kênh chat chính.</p>
+
+        <h3>Bỏ qua kênh không cần tính điểm</h3>
+        <p>Vào mục <strong>Tùy chọn khác</strong> trên trang quản lý, đánh dấu các kênh spam, kênh nhạc hoặc các vai trò không tính điểm, rồi bấm <strong>Lưu thay đổi</strong>.</p>
+
+        <h3>Bắt đầu với ít phần thưởng</h3>
+        <p>Bạn có thể thử trước với các mốc cấp 5, 10 và 20 với tên vai trò gần gũi với cộng đồng của bạn. Bạn luôn có thể bổ sung các mốc mới bất cứ lúc nào.</p>
+
+        <div class="actions">
+          <a class="button primary" href="/servers">Mở máy chủ của tôi →</a>
+          <a class="button secondary" href="#bat-dau">Xem lại cách bắt đầu ↑</a>
+        </div>
       </section>
     </div>
   </div>

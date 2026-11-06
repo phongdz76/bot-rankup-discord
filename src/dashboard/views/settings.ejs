@@ -6,19 +6,51 @@
   <p id="load-status" role="status">Đang tải cấu hình server…</p>
   <div class="dashboard-layout" id="settings-ui" hidden>
     <aside class="sidebar" aria-label="Các mục cấu hình" role="tablist" aria-orientation="vertical">
-      <button type="button" id="tab-welcome" role="tab" aria-controls="panel-welcome" aria-selected="true" data-tab="welcome">✿ Chào đón & Tạm biệt</button>
-      <button type="button" id="tab-level" role="tab" aria-controls="panel-level" aria-selected="false" tabindex="-1" data-tab="level">✧ Cấp độ & Điểm</button>
-      <button type="button" id="tab-roles" role="tab" aria-controls="panel-roles" aria-selected="false" tabindex="-1" data-tab="roles">◇ Phần thưởng vai trò</button>
-      <button type="button" id="tab-achievements" role="tab" aria-controls="panel-achievements" aria-selected="false" tabindex="-1" data-tab="achievements">🏅 Thành tựu & Huy hiệu</button>
-      <button type="button" id="tab-games" role="tab" aria-controls="panel-games" aria-selected="false" tabindex="-1" data-tab="games">🎮 Role game</button>
-      <button type="button" id="tab-channels" role="tab" aria-controls="panel-channels" aria-selected="false" tabindex="-1" data-tab="channels"># Kênh thông báo</button>
-      <button type="button" id="tab-leaderboard" role="tab" aria-controls="panel-leaderboard" aria-selected="false" tabindex="-1" data-tab="leaderboard">↗ Bảng xếp hạng</button>
-      <button type="button" id="tab-advanced" role="tab" aria-controls="panel-advanced" aria-selected="false" tabindex="-1" data-tab="advanced">⌘ Tùy chọn khác</button>
-      <a href="/docs">Hướng dẫn sử dụng ↗</a>
+      <div class="sidebar-header"><span class="sidebar-title">MỤC CẤU HÌNH</span></div>
+      <button type="button" id="tab-welcome" role="tab" aria-controls="panel-welcome" aria-selected="true" data-tab="welcome"><span class="tab-icon">✿</span><span>Chào đón & Tạm biệt</span></button>
+      <button type="button" id="tab-level" role="tab" aria-controls="panel-level" aria-selected="false" tabindex="-1" data-tab="level"><span class="tab-icon">✧</span><span>Cấp độ & Điểm</span></button>
+      <button type="button" id="tab-roles" role="tab" aria-controls="panel-roles" aria-selected="false" tabindex="-1" data-tab="roles"><span class="tab-icon">◇</span><span>Phần thưởng vai trò</span></button>
+      <button type="button" id="tab-achievements" role="tab" aria-controls="panel-achievements" aria-selected="false" tabindex="-1" data-tab="achievements"><span class="tab-icon">★</span><span>Thành tựu & Huy hiệu</span></button>
+      <button type="button" id="tab-games" role="tab" aria-controls="panel-games" aria-selected="false" tabindex="-1" data-tab="games"><span class="tab-icon">⚔</span><span>Role game</span></button>
+      <button type="button" id="tab-channels" role="tab" aria-controls="panel-channels" aria-selected="false" tabindex="-1" data-tab="channels"><span class="tab-icon">#</span><span>Kênh thông báo</span></button>
+      <button type="button" id="tab-leaderboard" role="tab" aria-controls="panel-leaderboard" aria-selected="false" tabindex="-1" data-tab="leaderboard"><span class="tab-icon">↗</span><span>Bảng xếp hạng</span></button>
+      <button type="button" id="tab-advanced" role="tab" aria-controls="panel-advanced" aria-selected="false" tabindex="-1" data-tab="advanced"><span class="tab-icon">⌘</span><span>Tùy chọn khác</span></button>
+      <div class="sidebar-footer">
+        <a href="/docs" class="sidebar-docs-link"><span class="tab-icon">↗</span><span>Hướng dẫn sử dụng</span> <span class="external-arrow">↗</span></a>
+      </div>
     </aside>
     <form id="settings-form" novalidate>
       <section class="panel tab-panel" id="panel-welcome" role="tabpanel" aria-labelledby="tab-welcome">
-        <p class="eyebrow">LỜI CHÀO ĐẦU TIÊN</p><h2>Chào đón & Tạm biệt</h2><p class="muted">Một lời chào nhỏ cũng khiến người mới cảm thấy thuộc về.</p>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow">LỜI CHÀO ĐẦU TIÊN</p>
+            <h2>Chào đón &amp; Tạm biệt</h2>
+            <p class="muted">Một lời chào nhỏ cũng khiến người mới cảm thấy thuộc về.</p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-welcome" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-welcome" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn cài đặt Chào đón &amp; Tạm biệt</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-welcome" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Bước 1 — Bật tính năng:</strong> Bật công tắc tại mục <em>Chào mừng thành viên mới</em> (hoặc <em>Tạm biệt thành viên rời máy chủ</em>).</li>
+              <li><strong>Bước 2 — Chọn kênh gửi:</strong> Chọn kênh văn bản (ví dụ <code>#chào-mừng</code>). Đảm bảo bot có quyền <em>Xem kênh</em> và <em>Gửi tin nhắn</em> tại kênh này.</li>
+              <li><strong>Bước 3 — Soạn nội dung:</strong> Bạn có thể dùng các nút <em>Chèn nhanh</em>:
+                <ul>
+                  <li><code>{user}</code>: Gắn thẻ thành viên để họ nhận thông báo.</li>
+                  <li><code>{username}</code>: Chỉ hiển thị tên, không gây thông báo tag.</li>
+                  <li><code>{server}</code>: Tên máy chủ Discord của bạn.</li>
+                  <li><code>{memberCount}</code>: Thứ tự thành viên tham gia máy chủ.</li>
+                </ul>
+              </li>
+              <li><strong>Bước 4 — Khung nổi bật (tùy chọn):</strong> Tích chọn <em>Gửi trong khung nổi bật</em> để tin nhắn xuất hiện đẹp mắt dưới dạng khung Embed.</li>
+              <li><strong>Bước 5 — Lưu:</strong> Bấm nút <strong>Lưu thay đổi</strong> ở thanh phía dưới màn hình để hoàn tất.</li>
+            </ol>
+          </div>
+        </div>
         <% for (const [key, name] of [['welcome', 'Chào mừng thành viên mới'], ['goodbye', 'Tạm biệt thành viên rời máy chủ']]) { %>
           <div class="message-settings"><label class="toggle-row"><span><%= name %></span><input type="checkbox" name="<%= key %>.enabled" class="switch"></label>
           <label>Kênh gửi tin<select name="<%= key %>.channelId" data-channel="text"><option value="">Chọn kênh văn bản</option></select></label>
@@ -40,26 +72,140 @@
         <% } %>
       </section>
       <section class="panel tab-panel" id="panel-level" role="tabpanel" aria-labelledby="tab-level" hidden>
-        <p class="eyebrow">Cùng nhau tiến xa hơn</p><h2>Cấp độ & Điểm kinh nghiệm</h2>
-        <p class="muted">Điểm kinh nghiệm (XP) giúp thành viên lên cấp khi trò chuyện và tham gia phòng thoại.</p>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow">Cùng nhau tiến xa hơn</p>
+            <h2>Cấp độ &amp; Điểm kinh nghiệm</h2>
+            <p class="muted">Điểm kinh nghiệm (XP) giúp thành viên lên cấp khi trò chuyện và tham gia phòng thoại.</p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-level" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-level" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn cài đặt Cấp độ &amp; Điểm XP</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-level" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Cách giữ phần thưởng:</strong>
+                <ul>
+                  <li><em>Giữ tất cả vai trò:</em> Thành viên tích lũy toàn bộ vai trò các mốc trước đó khi lên cấp mới.</li>
+                  <li><em>Chỉ giữ vai trò cao nhất:</em> Bot tự động gỡ vai trò cũ và trao vai trò cao nhất đạt được, giúp danh sách vai trò gọn gàng.</li>
+                </ul>
+              </li>
+              <li><strong>Điểm từ tin nhắn:</strong> Thành viên gửi tin nhắn trong các kênh hợp lệ nhận ngẫu nhiên trong khoảng điểm ít nhất và nhiều nhất. Đặt thời gian chờ để hạn chế spam.</li>
+              <li><strong>Điểm từ phòng thoại:</strong> Tự động cộng điểm mỗi phút cho thành viên tham gia phòng voice đủ số người tối thiểu, không tắt mic hay tai nghe.</li>
+              <li><strong>Lưu thay đổi:</strong> Bấm <strong>Lưu thay đổi</strong> để áp dụng thiết lập.</li>
+            </ol>
+          </div>
+        </div>
         <label>Cách giữ phần thưởng<select name="levelMode"><option value="unlimited">Giữ tất cả vai trò đã đạt</option><option value="role_mapping">Chỉ giữ vai trò thưởng cao nhất</option></select></label><p class="field-help">Nếu chỉ giữ vai trò cao nhất, hãy thêm ít nhất một phần thưởng ở mục Phần thưởng vai trò. Cấp độ vẫn tăng sau mốc thưởng cuối cùng.</p>
         <h3>Điểm từ tin nhắn</h3><div class="fields-grid"><label>Điểm ít nhất mỗi lần<input name="xpSettings.chat.min" type="number" min="0" max="10000" required></label><label>Điểm nhiều nhất mỗi lần<input name="xpSettings.chat.max" type="number" min="0" max="10000" required></label><label>Thời gian chờ giữa hai lần nhận điểm (giây)<input name="xpSettings.chat.cooldownSeconds" type="number" min="1" max="86400" required></label></div>
         <h3>Điểm từ phòng thoại</h3><div class="fields-grid"><label>Điểm mỗi phút<input name="xpSettings.voice.rewardPerMinute" type="number" min="0" max="10000" required></label><label>Số người cùng tham gia tối thiểu<input name="xpSettings.voice.minChannelMembers" type="number" min="2" max="100" required></label></div><p class="field-help">Chỉ tính người không tắt mic, không tắt tai nghe và không bị máy chủ tắt tiếng. Bot và người ở kênh chờ vắng mặt không được tính.</p>
       </section>
       <section class="panel tab-panel" id="panel-roles" role="tabpanel" aria-labelledby="tab-roles" hidden>
-        <p class="eyebrow">Mỗi cột mốc, một danh hiệu</p><h2>Phần thưởng vai trò</h2><p class="muted">Chọn cấp độ cần đạt và vai trò sẽ trao. Ví dụ: đạt cấp 5 để nhận vai trò Thành viên tích cực.</p><p class="field-help">Tạo vai trò trước trong Discord → Cài đặt máy chủ → Vai trò. Kéo vai trò của Hutao-Chan lên trên các vai trò muốn trao thưởng.</p><div id="role-rewards"></div><button type="button" id="add-role" class="button secondary">+ Thêm phần thưởng</button><p class="field-help">Vai trò được cập nhật khi thành viên nhận điểm lần tiếp theo. Xóa phần thưởng ở đây không gỡ vai trò đã trao.</p>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow">Mỗi cột mốc, một danh hiệu</p>
+            <h2>Phần thưởng vai trò</h2>
+            <p class="muted">Chọn cấp độ cần đạt và vai trò sẽ trao. Ví dụ: đạt cấp 5 để nhận vai trò Thành viên tích cực.</p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-roles" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-roles" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn cài đặt Phần thưởng vai trò</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-roles" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Bước 1 — Tạo vai trò trong Discord:</strong> Mở Discord → <em>Cài đặt máy chủ</em> → <em>Vai trò</em> → Tạo các role bạn muốn trao thưởng.</li>
+              <li><strong>Bước 2 — Sắp xếp vị trí vai trò (Rất quan trọng):</strong> Trong danh sách vai trò Discord, kéo vai trò của <strong>Hutao-Chan</strong> nằm <strong>TRÊN</strong> các vai trò muốn trao. Nếu vai trò bot nằm dưới, bot sẽ không có quyền trao vai trò cho thành viên.</li>
+              <li><strong>Bước 3 — Thêm mốc thưởng:</strong> Bấm <strong>+ Thêm phần thưởng</strong>, nhập cấp độ yêu cầu và chọn vai trò tương ứng.</li>
+              <li><strong>Bước 4 — Lưu cấu hình:</strong> Bấm <strong>Lưu thay đổi</strong>. Khi thành viên tích lũy đủ XP lên cấp, bot sẽ tự động trao vai trò.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="field-help">Tạo vai trò trước trong Discord → Cài đặt máy chủ → Vai trò. Kéo vai trò của Hutao-Chan lên trên các vai trò muốn trao thưởng.</p><div id="role-rewards"></div><button type="button" id="add-role" class="button secondary">+ Thêm phần thưởng</button><p class="field-help">Vai trò được cập nhật khi thành viên nhận điểm lần tiếp theo. Xóa phần thưởng ở đây không gỡ vai trò đã trao.</p>
       </section>
       <section class="panel tab-panel" id="panel-channels" role="tabpanel" aria-labelledby="tab-channels" hidden>
-        <p class="eyebrow">Những tin vui của máy chủ</p><h2>Kênh thông báo</h2><label>Gửi lời chúc mừng lên cấp tại<select name="levelUpChannelId" data-channel="text"><option value="">Kênh trò chuyện mà thành viên vừa nhắn</option></select></label><p class="field-help">Chọn một kênh riêng nếu bạn muốn thông báo cả những lần lên cấp nhờ phòng thoại. Kênh chào mừng và tạm biệt được chọn ở mục Chào đón & Tạm biệt.</p>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow">Những tin vui của máy chủ</p>
+            <h2>Kênh thông báo</h2>
+            <p class="muted">Chọn kênh phù hợp để gửi thông báo chúc mừng mỗi khi có thành viên lên cấp.</p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-channels" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-channels" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn cài đặt Kênh thông báo</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-channels" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Chọn nơi gửi thông báo lên cấp:</strong>
+                <ul>
+                  <li><em>Kênh trò chuyện mà thành viên vừa nhắn (mặc định):</em> Bot sẽ chúc mừng trực tiếp tại kênh người đó vừa gửi tin nhắn lên cấp.</li>
+                  <li><em>Kênh riêng (ví dụ <code>#lên-cấp</code>):</em> Toàn bộ thông báo lên cấp (bao gồm cả khi lên cấp từ voice) sẽ tập trung về kênh này, tránh làm ngắt quãng các kênh chat khác.</li>
+                </ul>
+              </li>
+              <li><strong>Quyền hạn bot:</strong> Đảm bảo bot có quyền <em>Xem kênh</em> và <em>Gửi tin nhắn</em> tại kênh đã chọn.</li>
+              <li><strong>Lưu thay đổi:</strong> Bấm <strong>Lưu thay đổi</strong> để áp dụng.</li>
+            </ol>
+          </div>
+        </div>
+        <label>Gửi lời chúc mừng lên cấp tại<select name="levelUpChannelId" data-channel="text"><option value="">Kênh trò chuyện mà thành viên vừa nhắn</option></select></label><p class="field-help">Chọn một kênh riêng nếu bạn muốn thông báo cả những lần lên cấp nhờ phòng thoại. Kênh chào mừng và tạm biệt được chọn ở mục Chào đón & Tạm biệt.</p>
       </section>
       <section class="panel tab-panel" id="panel-achievements" role="tabpanel" aria-labelledby="tab-achievements" hidden>
-        <p class="eyebrow">Lưu lại những dấu mốc</p><h2>Thành tựu & Huy hiệu</h2>
-        <p class="muted">Thành viên dùng <strong>/profile</strong> để xem huy hiệu và tiến độ. Huy hiệu được giữ qua các mùa, riêng cho từng máy chủ.</p>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow">Lưu lại những dấu mốc</p>
+            <h2>Thành tựu &amp; Huy hiệu</h2>
+            <p class="muted">Thành viên dùng <strong>/profile</strong> để xem huy hiệu và tiến độ. Huy hiệu được giữ qua các mùa, riêng cho từng máy chủ.</p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-achievements" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn sử dụng</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-achievements" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn về Thành tựu &amp; Huy hiệu</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-achievements" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Cơ chế tự động:</strong> Khi thành viên hoạt động trong máy chủ đạt các cột mốc tương ứng (số tin nhắn, giờ phòng thoại, chuỗi ngày chat liên tục, cú đêm...), bot sẽ tự trao huy hiệu.</li>
+              <li><strong>Xem hồ sơ cá nhân:</strong> Thành viên dùng lệnh <code>/profile</code> trên Discord để ngắm bộ sưu tập huy hiệu, cấp độ và thanh tiến trình của mình.</li>
+              <li><strong>Lưu giữ vĩnh viễn:</strong> Huy hiệu đạt được sẽ được lưu giữ vĩnh viễn trên máy chủ của bạn, không bị đặt lại khi qua mùa giải mới.</li>
+            </ol>
+          </div>
+        </div>
         <p class="field-help">Chat áp dụng thời gian chờ nhận XP; voice chỉ tính phút hoạt động hợp lệ. Mốc chat/voice có thể mở từ dữ liệu đã có khi thành viên xem hồ sơ. Cú đêm và BXH mùa bắt đầu ghi nhận từ khi bật tính năng.</p>
         <div id="achievement-catalog" class="achievement-list" aria-live="polite"></div>
       </section>
       <section class="panel tab-panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" hidden>
-        <p class="eyebrow">Tìm những người cùng sở thích</p><h2>Role game tự chọn</h2>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow">Tìm những người cùng sở thích</p>
+            <h2>Role game tự chọn</h2>
+            <p class="muted">Tạo bảng chọn để thành viên tự nhận vai trò game yêu thích chỉ bằng một cú nhấp.</p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-games" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-games" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn cài đặt Role game tự chọn</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-games" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Bước 1 — Chuẩn bị vai trò:</strong> Tạo các vai trò đại diện cho game trong Discord (ví dụ: Genshin Impact, Liên Minh, Valorant...). Role game không được chứa quyền quản trị và phải nằm dưới role của Hutao-Chan.</li>
+              <li><strong>Bước 2 — Thêm game:</strong> Bật công tắc <em>Cho thành viên tự chọn game</em>, bấm <strong>+ Thêm game</strong>, đặt tên hiển thị và chọn vai trò tương ứng.</li>
+              <li><strong>Bước 3 — Chế độ chọn:</strong> Chọn <em>Được chọn nhiều game</em> (nếu muốn thành viên nhận được nhiều role) hoặc <em>Chỉ chọn một game</em>.</li>
+              <li><strong>Bước 4 — Lưu cấu hình:</strong> Bấm <strong>Lưu thay đổi</strong> ở thanh dưới cùng.</li>
+              <li><strong>Bước 5 — Đăng bảng chọn:</strong> Chọn kênh văn bản trong phần <em>Đăng bảng chọn vào kênh</em> rồi bấm <strong>Đăng bảng chọn game →</strong>. Thành viên chỉ cần bấm nút để nhận hoặc gỡ role mọi lúc! Ngoài ra thành viên cũng có thể dùng lệnh <code>/games</code>.</li>
+            </ol>
+          </div>
+        </div>
         <label class="toggle-row"><span>Cho thành viên tự chọn game</span><input type="checkbox" name="gameRoles.enabled" class="switch"></label>
         <label>Cách chọn game<select name="gameRoles.mode"><option value="multiple">Được chọn nhiều game</option><option value="single">Chỉ chọn một game</option></select></label>
         <p class="field-help">Tạo role trước trong Discord rồi thêm vào danh sách dưới đây (tối đa 25 game). Role game không được có quyền quản trị/điều hành hoặc trùng role cấp bậc.</p>
@@ -72,7 +218,26 @@
         </div>
       </section>
       <section class="panel tab-panel" id="panel-leaderboard" role="tabpanel" aria-labelledby="tab-leaderboard" hidden>
-        <div class="section-toolbar"><div><p class="eyebrow">Những người giữ nhịp cộng đồng</p><h2>Bảng xếp hạng</h2></div><button type="button" class="button secondary" id="refresh-leaderboard">Làm mới ↻</button></div>
+        <div class="section-toolbar">
+          <div><p class="eyebrow">Những người giữ nhịp cộng đồng</p><h2>Bảng xếp hạng</h2></div>
+          <div class="toolbar-actions">
+            <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-leaderboard" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn sử dụng</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+            <button type="button" class="button secondary" id="refresh-leaderboard">Làm mới ↻</button>
+          </div>
+        </div>
+        <div class="panel-guide-box" id="guide-leaderboard" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn sử dụng Bảng xếp hạng</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-leaderboard" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Xem trên Dashboard:</strong> Bạn có thể theo dõi top thành viên tích cực nhất, lọc theo <em>Tổng điểm</em>, <em>Tuần</em>, <em>Tháng</em> hoặc theo từng <em>Mùa giải</em>.</li>
+              <li><strong>Xem trong Discord:</strong> Tất cả mọi người trong máy chủ có thể dùng lệnh <code>/leaderboard</code> hoặc <code>/top</code> để xem bảng vinh danh bất cứ lúc nào.</li>
+              <li><strong>Cập nhật điểm số:</strong> Bấm nút <strong>Làm mới ↻</strong> để tải lại dữ liệu mới nhất nếu vừa có thành viên lên cấp.</li>
+            </ol>
+          </div>
+        </div>
         <div class="fields-grid leaderboard-filters"><label>Kỳ xếp hạng<select id="leaderboard-period"><option value="all">Tổng</option><option value="week">Tuần</option><option value="month">Tháng</option></select></label>
           <label id="leaderboard-season-label" hidden>Mùa<select id="leaderboard-season"><option value="">Mùa hiện tại</option></select></label></div>
         <div id="leaderboard" aria-live="polite"></div>
@@ -86,7 +251,28 @@
         </nav>
       </section>
       <section class="panel tab-panel" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
-        <p class="eyebrow">Thiết lập theo cách của bạn</p><h2>Tùy chọn khác</h2><h3>Kênh không tính điểm</h3><p class="field-help">Đánh dấu các kênh bạn muốn bỏ qua, chẳng hạn kênh dùng lệnh bot.</p><select multiple name="excludedChannels" data-channel="all" hidden></select><div class="choice-list" data-choice-list="excludedChannels" role="group" aria-label="Kênh không tính điểm"></div><h3>Vai trò không tính điểm</h3><p class="field-help">Thành viên có một trong những vai trò được chọn sẽ không nhận điểm.</p><select multiple name="excludedRoles" hidden></select><div class="choice-list" data-choice-list="excludedRoles" role="group" aria-label="Vai trò không tính điểm"></div>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow">Thiết lập theo cách của bạn</p>
+            <h2>Tùy chọn khác</h2>
+            <p class="muted">Tùy biến các trường hợp ngoại lệ hoặc đặt lại cài đặt về trạng thái ban đầu.</p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-advanced" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-advanced" hidden>
+          <div class="guide-box-header">
+            <h4>✦ Hướng dẫn Tùy chọn nâng cao</h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-advanced" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <ol class="guide-step-list">
+              <li><strong>Kênh không tính điểm:</strong> Chọn các kênh bạn muốn loại trừ (ví dụ kênh bot, kênh spam, kênh nhạc). Khi thành viên nhắn tin trong các kênh này sẽ không được cộng điểm XP.</li>
+              <li><strong>Vai trò không tính điểm:</strong> Chọn các vai trò bạn muốn bỏ qua (ví dụ Bot, Khách, Tài khoản phụ). Thành viên mang vai trò này sẽ không nhận điểm kinh nghiệm.</li>
+              <li><strong>Khôi phục cài đặt ban đầu:</strong> Nút <em>Đặt lại cài đặt</em> sẽ đưa toàn bộ thiết lập về giá trị mặc định của hệ thống. Thao tác này an toàn, không xóa điểm XP hay cấp độ đã có của thành viên.</li>
+            </ol>
+          </div>
+        </div>
+        <h3>Kênh không tính điểm</h3><p class="field-help">Đánh dấu các kênh bạn muốn bỏ qua, chẳng hạn kênh dùng lệnh bot.</p><select multiple name="excludedChannels" data-channel="all" hidden></select><div class="choice-list" data-choice-list="excludedChannels" role="group" aria-label="Kênh không tính điểm"></div><h3>Vai trò không tính điểm</h3><p class="field-help">Thành viên có một trong những vai trò được chọn sẽ không nhận điểm.</p><select multiple name="excludedRoles" hidden></select><div class="choice-list" data-choice-list="excludedRoles" role="group" aria-label="Vai trò không tính điểm"></div>
         <div class="danger-zone"><h3>Khôi phục cài đặt ban đầu</h3><p>Các cài đặt sẽ trở về mặc định. Điểm, cấp độ và vai trò đã trao cho thành viên vẫn được giữ.</p><button type="button" id="reset-settings" class="button danger">Đặt lại cài đặt</button></div>
       </section>
       <div class="save-bar" id="settings-save-bar" role="region" aria-label="Thay đổi chưa lưu" hidden>

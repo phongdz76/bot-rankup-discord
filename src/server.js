@@ -75,7 +75,8 @@ export function createWebApp({ client, settings = config, store, api = createDis
     res.locals.user = req.user && req.user.expiresAt > Date.now() ? req.user : null;
     res.locals.csrf = res.locals.user ? csrfToken(req) : '';
     res.locals.dashboardEnabled = enabled;
-    res.locals.inviteUrl = `https://discord.com/oauth2/authorize?client_id=${settings.clientId}&scope=bot%20applications.commands&permissions=${permissions}&integration_type=0`;
+    const redirectParam = settings.dashboard?.callbackUrl ? `&response_type=code&redirect_uri=${encodeURIComponent(settings.dashboard.callbackUrl)}` : '';
+    res.locals.inviteUrl = `https://discord.com/oauth2/authorize?client_id=${settings.clientId}&scope=bot%20applications.commands&permissions=${permissions}&integration_type=0${redirectParam}`;
     next();
   });
   app.use(publicRoutes());

@@ -205,6 +205,27 @@
     if (tab.dataset.tab === 'leaderboard') void leaderboard();
     if (tab.dataset.tab === 'achievements') void achievements();
   }
+  document.addEventListener('click', event => {
+    const toggleBtn = event.target.closest('.guide-toggle-btn');
+    if (toggleBtn) {
+      const targetId = toggleBtn.dataset.guideTarget;
+      const guideBox = document.getElementById(targetId);
+      if (!guideBox) return;
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      guideBox.hidden = isExpanded;
+      return;
+    }
+    const closeBtn = event.target.closest('.close-guide-btn');
+    if (closeBtn) {
+      const targetId = closeBtn.dataset.closeTarget;
+      const guideBox = document.getElementById(targetId);
+      if (!guideBox) return;
+      guideBox.hidden = true;
+      const toggleBtn = document.querySelector(`[data-guide-target="${targetId}"]`);
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', event => {

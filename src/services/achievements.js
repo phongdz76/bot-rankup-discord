@@ -1,15 +1,15 @@
 import { User } from '../models/User.js';
 
 export const achievementCatalog = [
-  { id: 'newcomer', icon: '🌱', name: 'Tân binh', description: 'Có hoạt động hợp lệ đầu tiên', target: 1, metric: 'activity' },
-  { id: 'chat_100', icon: '💬', name: 'Chăm trò chuyện', description: '100 lượt chat hợp lệ', target: 100, metric: 'messageCount' },
-  { id: 'chat_1000', icon: '🗨️', name: 'Linh hồn cuộc trò chuyện', description: '1.000 lượt chat hợp lệ', target: 1000, metric: 'messageCount' },
-  { id: 'night_owl', icon: '🌙', name: 'Cú đêm', description: 'Chat hợp lệ trong 3 đêm khác nhau, từ 22h đến 2h (giờ Việt Nam)', target: 3, metric: 'nights' },
-  { id: 'voice_10', icon: '🎙️', name: 'Bạn đồng hành', description: '10 giờ voice hợp lệ', target: 600, metric: 'totalVoiceMinutes' },
-  { id: 'voice_50', icon: '🎧', name: 'Tri kỷ phòng thoại', description: '50 giờ voice hợp lệ', target: 3000, metric: 'totalVoiceMinutes' },
-  { id: 'voice_100', icon: '🏮', name: 'Khách quen Vãng Sinh Đường', description: '100 giờ voice hợp lệ', target: 6000, metric: 'totalVoiceMinutes' },
-  { id: 'champion_week', icon: '🥇', name: 'Quán quân tuần', description: 'Đứng đầu một mùa tuần đã chốt', target: 1, metric: 'champion' },
-  { id: 'champion_month', icon: '🏆', name: 'Quán quân tháng', description: 'Đứng đầu một mùa tháng đã chốt', target: 1, metric: 'champion' },
+  { id: 'newcomer', icon: '✦', name: 'Tân binh', description: 'Có hoạt động hợp lệ đầu tiên', target: 1, metric: 'activity' },
+  { id: 'chat_100', icon: '◇', name: 'Chăm trò chuyện', description: '100 lượt chat hợp lệ', target: 100, metric: 'messageCount' },
+  { id: 'chat_1000', icon: '★', name: 'Linh hồn cuộc trò chuyện', description: '1.000 lượt chat hợp lệ', target: 1000, metric: 'messageCount' },
+  { id: 'night_owl', icon: '☾', name: 'Cú đêm', description: 'Chat hợp lệ trong 3 đêm khác nhau, từ 22h đến 2h (giờ Việt Nam)', target: 3, metric: 'nights' },
+  { id: 'voice_10', icon: '♪', name: 'Bạn đồng hành', description: '10 giờ voice hợp lệ', target: 600, metric: 'totalVoiceMinutes' },
+  { id: 'voice_50', icon: '♫', name: 'Tri kỷ phòng thoại', description: '50 giờ voice hợp lệ', target: 3000, metric: 'totalVoiceMinutes' },
+  { id: 'voice_100', icon: '✿', name: 'Khách quen Vãng Sinh Đường', description: '100 giờ voice hợp lệ', target: 6000, metric: 'totalVoiceMinutes' },
+  { id: 'champion_week', icon: '✪', name: 'Quán quân tuần', description: 'Đứng đầu một mùa tuần đã chốt', target: 1, metric: 'champion' },
+  { id: 'champion_month', icon: '♕', name: 'Quán quân tháng', description: 'Đứng đầu một mùa tháng đã chốt', target: 1, metric: 'champion' },
 ];
 
 const badgeDate = (user, id) => user?.achievements?.get?.(id) || user?.achievements?.[id];

@@ -42,6 +42,14 @@ export function configureAuth(app, settings, api, authLogger = logAuthFailure) {
     next();
   }, limiter, waitForDiscord, passport.authenticate('discord'));
   app.get('/auth/discord/callback', limiter, waitForDiscord, (req, res, next) => {
+    // Sau khi mời bot vào server, Discord chuyển hướng về với tham số guild_id
+    if (req.query.guild_id) {
+      return res.redirect('/servers');
+    }
+    // Nếu người dùng hủy ở màn hình cấp quyền mời bot mà không có state của luồng đăng nhập
+    if (req.query.error === 'access_denied' && !req.query.state) {
+      return res.redirect(req.isAuthenticated() ? '/servers' : '/');
+    }
     passport.authenticate('discord', (error, user, info) => {
       if (error || !user) {
         const failure = describeAuthFailure(error, info, req.query.error);

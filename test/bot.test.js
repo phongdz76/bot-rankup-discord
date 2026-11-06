@@ -561,6 +561,10 @@ test('dashboard enforces authentication, fresh guild permission, CSRF, revisions
   const authorization = new URL(login.headers.location);
   assert.equal(authorization.hostname, 'discord.com'); assert(authorization.searchParams.get('state'));
   assert.equal(authorization.searchParams.get('scope'), 'identify guilds');
+  const botReturn = await request(app).get('/auth/discord/callback?code=invite-code&guild_id=12345').expect(302);
+  assert.equal(botReturn.headers.location, '/servers');
+  const botCancel = await request(app).get('/auth/discord/callback?error=access_denied').expect(302);
+  assert.equal(botCancel.headers.location, '/');
   await request(app).get('/auth/discord/callback?code=invalid&state=wrong').expect(401);
   await request(app).post('/auth/logout').set('Cookie', cookie).set('x-csrf-token', csrf).expect(302);
   await request(app).get(url).set('Cookie', cookie).expect(401);
