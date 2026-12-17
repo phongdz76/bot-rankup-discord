@@ -21,7 +21,7 @@ export function serverRoutes(client, api) {
         botPresent: client.isReady() ? client.guilds.cache.has(guild.id) : guild.botPresent,
         memberCount: client.guilds.cache.get(guild.id)?.memberCount }));
       res.status(result.problem && !result.hasCache ? result.problem.status : 200).render('servers', {
-        title: 'Chọn máy chủ của bạn', guilds, problem: result.problem, cached: Boolean(result.problem && result.hasCache), botReady: client.isReady(),
+        title: res.locals.t('servers.title'), guilds, problem: result.problem, cached: Boolean(result.problem && result.hasCache), botReady: client.isReady(),
       });
     } catch (error) {
       if (error.status === 401) return req.logout(logoutError => {
@@ -32,7 +32,7 @@ export function serverRoutes(client, api) {
     }
   });
   router.get('/servers/:id', requireLogin, requireGuildManager(client), (req, res) => {
-    res.render('settings', { title: 'Quản lý máy chủ', guild: req.guild });
+    res.render('settings', { title: res.locals.t('servers.manageBtn'), guild: req.guild });
   });
   return router;
 }

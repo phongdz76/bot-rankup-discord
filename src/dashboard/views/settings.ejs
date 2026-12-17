@@ -1,283 +1,590 @@
-<%- include('partials/header') %>
+git<%- include('partials/header') %>
+<% const en = lang === 'en'; %>
 <main id="main" class="container page-content" data-settings-guild="<%= guild.id %>">
-  <a class="back-link" href="/servers"><span class="back-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg></span><span>Máy chủ của tôi</span></a>
-  <p class="eyebrow">Cài đặt máy chủ</p><h1><%= guild.name %></h1>
-  <p class="lead">Chọn tính năng bạn muốn dùng, điều chỉnh theo ý thích rồi bấm <strong>Lưu thay đổi</strong>.</p>
-  <p id="load-status" role="status">Đang tải cấu hình server…</p>
+  <a class="back-link" href="/servers"><span class="back-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-7 7 7 7M5 12h14"/></svg></span><span><%= t('settings.back') %></span></a>
+  <p class="eyebrow"><%= t('settings.eyebrow') %></p><h1><%= guild.name %></h1>
+  <p class="lead"><%- t('settings.lead') %></p>
+  <p id="load-status" role="status"><%= t('settings.loading') %></p>
   <div class="dashboard-layout" id="settings-ui" hidden>
-    <aside class="sidebar" aria-label="Các mục cấu hình" role="tablist" aria-orientation="vertical">
-      <div class="sidebar-header"><span class="sidebar-title">MỤC CẤU HÌNH</span></div>
-      <button type="button" id="tab-welcome" role="tab" aria-controls="panel-welcome" aria-selected="true" data-tab="welcome"><span class="tab-icon">✿</span><span>Chào đón & Tạm biệt</span></button>
-      <button type="button" id="tab-level" role="tab" aria-controls="panel-level" aria-selected="false" tabindex="-1" data-tab="level"><span class="tab-icon">✧</span><span>Cấp độ & Điểm</span></button>
-      <button type="button" id="tab-roles" role="tab" aria-controls="panel-roles" aria-selected="false" tabindex="-1" data-tab="roles"><span class="tab-icon">◇</span><span>Phần thưởng vai trò</span></button>
-      <button type="button" id="tab-achievements" role="tab" aria-controls="panel-achievements" aria-selected="false" tabindex="-1" data-tab="achievements"><span class="tab-icon">★</span><span>Thành tựu & Huy hiệu</span></button>
-      <button type="button" id="tab-games" role="tab" aria-controls="panel-games" aria-selected="false" tabindex="-1" data-tab="games"><span class="tab-icon">⚔</span><span>Role game</span></button>
-      <button type="button" id="tab-channels" role="tab" aria-controls="panel-channels" aria-selected="false" tabindex="-1" data-tab="channels"><span class="tab-icon">#</span><span>Kênh thông báo</span></button>
-      <button type="button" id="tab-leaderboard" role="tab" aria-controls="panel-leaderboard" aria-selected="false" tabindex="-1" data-tab="leaderboard"><span class="tab-icon">↗</span><span>Bảng xếp hạng</span></button>
-      <button type="button" id="tab-advanced" role="tab" aria-controls="panel-advanced" aria-selected="false" tabindex="-1" data-tab="advanced"><span class="tab-icon">⌘</span><span>Tùy chọn khác</span></button>
+    <aside class="sidebar" aria-label="<%= t('settings.sidebarAria') %>" role="tablist" aria-orientation="vertical">
+      <div class="sidebar-header"><span class="sidebar-title"><%= t('settings.sidebarTitle') %></span></div>
+      <button type="button" id="tab-welcome" role="tab" aria-controls="panel-welcome" aria-selected="true" data-tab="welcome"><span class="tab-icon">✿</span><span><%= t('settings.tab.welcome') %></span></button>
+      <button type="button" id="tab-level" role="tab" aria-controls="panel-level" aria-selected="false" tabindex="-1" data-tab="level"><span class="tab-icon">✧</span><span><%= t('settings.tab.level') %></span></button>
+      <button type="button" id="tab-roles" role="tab" aria-controls="panel-roles" aria-selected="false" tabindex="-1" data-tab="roles"><span class="tab-icon">◇</span><span><%= t('settings.tab.roles') %></span></button>
+      <button type="button" id="tab-achievements" role="tab" aria-controls="panel-achievements" aria-selected="false" tabindex="-1" data-tab="achievements"><span class="tab-icon">★</span><span><%= t('settings.tab.achievements') %></span></button>
+      <button type="button" id="tab-games" role="tab" aria-controls="panel-games" aria-selected="false" tabindex="-1" data-tab="games"><span class="tab-icon">⚔</span><span><%= t('settings.tab.games') %></span></button>
+      <button type="button" id="tab-reaction-roles" role="tab" aria-controls="panel-reaction-roles" aria-selected="false" tabindex="-1" data-tab="reaction-roles"><span class="tab-icon">◈</span><span><%= t('settings.tab.reactionRoles') %></span></button>
+      <button type="button" id="tab-messages" role="tab" aria-controls="panel-messages" aria-selected="false" tabindex="-1" data-tab="messages"><span class="tab-icon">▤</span><span><%= t('settings.tab.messages') %></span></button>
+      <button type="button" id="tab-automod" role="tab" aria-controls="panel-automod" aria-selected="false" tabindex="-1" data-tab="automod"><span class="tab-icon">⚑</span><span><%= t('settings.tab.automod') %></span></button>
+      <button type="button" id="tab-logging" role="tab" aria-controls="panel-logging" aria-selected="false" tabindex="-1" data-tab="logging"><span class="tab-icon">◎</span><span><%= t('settings.tab.logging') %></span></button>
+      <button type="button" id="tab-channels" role="tab" aria-controls="panel-channels" aria-selected="false" tabindex="-1" data-tab="channels"><span class="tab-icon">#</span><span><%= t('settings.tab.channels') %></span></button>
+      <button type="button" id="tab-leaderboard" role="tab" aria-controls="panel-leaderboard" aria-selected="false" tabindex="-1" data-tab="leaderboard"><span class="tab-icon">↗</span><span><%= t('settings.tab.leaderboard') %></span></button>
+      <button type="button" id="tab-advanced" role="tab" aria-controls="panel-advanced" aria-selected="false" tabindex="-1" data-tab="advanced"><span class="tab-icon">⌘</span><span><%= t('settings.tab.advanced') %></span></button>
       <div class="sidebar-footer">
-        <a href="/docs" class="sidebar-docs-link"><span class="tab-icon">↗</span><span>Hướng dẫn sử dụng</span> <span class="external-arrow">↗</span></a>
+        <a href="/docs" class="sidebar-docs-link"><span class="tab-icon">↗</span><span><%= t('settings.tab.docs') %></span> <span class="external-arrow">↗</span></a>
       </div>
     </aside>
     <form id="settings-form" novalidate>
       <section class="panel tab-panel" id="panel-welcome" role="tabpanel" aria-labelledby="tab-welcome">
         <div class="panel-header-toolbar">
           <div class="panel-header-content">
-            <p class="eyebrow">LỜI CHÀO ĐẦU TIÊN</p>
-            <h2>Chào đón &amp; Tạm biệt</h2>
-            <p class="muted">Một lời chào nhỏ cũng khiến người mới cảm thấy thuộc về.</p>
+            <p class="eyebrow"><%= en ? 'FIRST IMPRESSIONS' : 'LỜI CHÀO ĐẦU TIÊN' %></p>
+            <h2><%= t('settings.tab.welcome') %></h2>
+            <p class="muted"><%= en ? 'Greet newcomers warmly, assign Join Roles automatically, and bid farewell when members leave.' : 'Một lời chào nhỏ cũng khiến người mới cảm thấy thuộc về.' %></p>
           </div>
-          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-welcome" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-welcome" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
         </div>
         <div class="panel-guide-box" id="guide-welcome" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn cài đặt Chào đón &amp; Tạm biệt</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-welcome" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'Welcome & Goodbye Setup Guide' : 'Hướng dẫn cài đặt Chào đón & Tạm biệt' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-welcome" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
               <li><strong>Bước 1 — Bật tính năng:</strong> Bật công tắc tại mục <em>Chào mừng thành viên mới</em> (hoặc <em>Tạm biệt thành viên rời máy chủ</em>).</li>
               <li><strong>Bước 2 — Chọn kênh gửi:</strong> Chọn kênh văn bản (ví dụ <code>#chào-mừng</code>). Đảm bảo bot có quyền <em>Xem kênh</em> và <em>Gửi tin nhắn</em> tại kênh này.</li>
-              <li><strong>Bước 3 — Soạn nội dung:</strong> Bạn có thể dùng các nút <em>Chèn nhanh</em>:
-                <ul>
-                  <li><code>{user}</code>: Gắn thẻ thành viên để họ nhận thông báo.</li>
-                  <li><code>{username}</code>: Chỉ hiển thị tên, không gây thông báo tag.</li>
-                  <li><code>{server}</code>: Tên máy chủ Discord của bạn.</li>
-                  <li><code>{memberCount}</code>: Thứ tự thành viên tham gia máy chủ.</li>
-                </ul>
-              </li>
-              <li><strong>Bước 4 — Khung nổi bật (tùy chọn):</strong> Tích chọn <em>Gửi trong khung nổi bật</em> để tin nhắn xuất hiện đẹp mắt dưới dạng khung Embed.</li>
-              <li><strong>Bước 5 — Lưu:</strong> Bấm nút <strong>Lưu thay đổi</strong> ở thanh phía dưới màn hình để hoàn tất.</li>
+              <li><strong>Bước 3 — Soạn nội dung:</strong> Dùng các nút <em>Chèn nhanh</em>: <code>{user}</code>, <code>{username}</code>, <code>{server}</code>, <code>{memberCount}</code>.</li>
+              <li><strong>Bước 4 — Khung nổi bật &amp; Join Roles:</strong> Tùy chỉnh tiêu đề, màu khung, ảnh banner và chọn các vai trò tự cấp khi thành viên mới tham gia.</li>
+              <li><strong>Bước 5 — Lưu &amp; Gửi thử:</strong> Bấm <strong>Lưu thay đổi</strong> rồi bấm <strong>Gửi thử</strong> để xem kết quả ngay trong Discord.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Step 1 — Enable module:</strong> Toggle <em>Welcome new members</em> (or <em>Goodbye messages</em>).</li>
+              <li><strong>Step 2 — Pick channel:</strong> Choose a text channel (e.g. <code>#welcome</code>) where Hutao-Chan can view and send messages.</li>
+              <li><strong>Step 3 — Customize text:</strong> Use quick variables: <code>{user}</code>, <code>{username}</code>, <code>{server}</code>, <code>{memberCount}</code>.</li>
+              <li><strong>Step 4 — Embed &amp; Join Roles:</strong> Optionally set custom Embed title, hex color, banner image, and automatic Join Roles.</li>
+              <li><strong>Step 5 — Save &amp; Test:</strong> Click <strong>Save changes</strong>, then click <strong>Send test</strong> to preview live in Discord.</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <% for (const [key, name] of [['welcome', 'Chào mừng thành viên mới'], ['goodbye', 'Tạm biệt thành viên rời máy chủ']]) { %>
+        <% for (const [key, name] of [['welcome', en ? 'Welcome new members' : 'Chào mừng thành viên mới'], ['goodbye', en ? 'Goodbye leaving members' : 'Tạm biệt thành viên rời máy chủ']]) { %>
           <div class="message-settings"><label class="toggle-row"><span><%= name %></span><input type="checkbox" name="<%= key %>.enabled" class="switch"></label>
-          <label>Kênh gửi tin<select name="<%= key %>.channelId" data-channel="text"><option value="">Chọn kênh văn bản</option></select></label>
-          <label>Nội dung tin nhắn<textarea name="<%= key %>.message" rows="4" maxlength="1800" required></textarea></label>
-          <div class="token-tools" aria-label="Chèn thông tin tự động vào tin nhắn"><span>Chèn nhanh:</span>
-            <% for (const [token, label] of [['user', 'Gắn thẻ thành viên'], ['username', 'Tên thành viên'], ['server', 'Tên máy chủ'], ['memberCount', 'Số thành viên']]) { %>
+          <label><%= en ? 'Target channel' : 'Kênh gửi tin' %><select name="<%= key %>.channelId" data-channel="text"><option value=""><%= en ? 'Select text channel' : 'Chọn kênh văn bản' %></option></select></label>
+          <label><%= en ? 'Message content' : 'Nội dung tin nhắn' %><textarea name="<%= key %>.message" rows="4" maxlength="1800" required></textarea></label>
+          <div class="token-tools" aria-label="<%= en ? 'Insert dynamic variables' : 'Chèn thông tin tự động vào tin nhắn' %>"><span><%= en ? 'Quick insert:' : 'Chèn nhanh:' %></span>
+            <% for (const [token, label] of [
+              ['user', en ? 'Mention member' : 'Gắn thẻ thành viên'],
+              ['username', en ? 'Member name' : 'Tên thành viên'],
+              ['server', en ? 'Server name' : 'Tên máy chủ'],
+              ['memberCount', en ? 'Member count' : 'Số thành viên'],
+            ]) { %>
               <button type="button" class="token-button" data-insert-token="<%= token %>" data-message-target="<%= key %>.message"><%= label %></button>
             <% } %>
           </div>
-          <p class="field-help">Bấm vào thông tin bạn muốn chèn. Bot sẽ tự điền đúng tên và số thành viên khi gửi tin nhắn.</p>
-          <label class="checkbox-row"><input type="checkbox" name="<%= key %>.useEmbed"> Gửi trong khung nổi bật</label>
-          <div class="message-preview" data-message-preview="<%= key %>" aria-label="Xem trước tin nhắn <%= key === 'welcome' ? 'chào mừng' : 'tạm biệt' %>">
-            <div class="message-preview-heading"><span>Xem trước tin nhắn</span><span data-preview-format="<%= key %>">Khung nổi bật</span></div>
+          <p class="field-help"><%= en ? 'Click a variable to insert it. The bot fills in the real name and member count automatically.' : 'Bấm vào thông tin bạn muốn chèn. Bot sẽ tự điền đúng tên và số thành viên khi gửi tin nhắn.' %></p>
+          <label class="checkbox-row"><input type="checkbox" name="<%= key %>.useEmbed"> <%= en ? 'Send as Embed card' : 'Gửi trong khung nổi bật' %></label>
+          <div class="fields-grid">
+            <label><%= en ? 'Embed title (optional)' : 'Tiêu đề khung (tùy chọn)' %><input type="text" name="<%= key %>.title" maxlength="256" placeholder="<%= en ? 'e.g. Welcome to {server}!' : 'Ví dụ: Chào mừng đến với {server}!' %>"></label>
+            <label><%= en ? 'Embed color (#RRGGBB)' : 'Màu khung (#RRGGBB)' %><input type="text" name="<%= key %>.color" maxlength="7" placeholder="#b31e1e"></label>
+          </div>
+          <label><%= en ? 'Banner image URL (HTTPS, optional)' : 'Ảnh banner trong khung (HTTPS, tùy chọn)' %><input type="url" name="<%= key %>.imageUrl" maxlength="500" placeholder="https://..."></label>
+          <div class="message-preview" data-message-preview="<%= key %>" aria-label="<%= en ? 'Message preview' : ('Xem trước tin nhắn ' + (key === 'welcome' ? 'chào mừng' : 'tạm biệt')) %>">
+            <div class="message-preview-heading"><span><%= en ? 'Message preview' : 'Xem trước tin nhắn' %></span><span data-preview-format="<%= key %>"><%= en ? 'Embed card' : 'Khung nổi bật' %></span></div>
             <div class="message-preview-row">
               <img src="/assets/favicon.svg" alt="" width="40" height="40">
-              <div class="message-preview-content"><div class="preview-author"><strong>Hutao-Chan</strong><span>Ứng dụng</span></div><p data-preview="<%= key %>"></p></div>
+              <div class="message-preview-content"><div class="preview-author"><strong>Hutao-Chan</strong><span><%= en ? 'App' : 'Ứng dụng' %></span></div><p data-preview="<%= key %>"></p></div>
             </div>
-          </div></div>
+          </div>
+          <div class="inline-action-row"><button type="button" class="button secondary" data-test-message="<%= key %>"><%= en ? (key === 'welcome' ? 'Send test welcome →' : 'Send test goodbye →') : (key === 'welcome' ? 'Gửi thử tin chào mừng →' : 'Gửi thử tin tạm biệt →') %></button><span class="field-help" data-test-status="<%= key %>" role="status"></span></div></div>
         <% } %>
+        <div class="message-settings">
+          <h3><%= en ? 'Auto Join Roles' : 'Vai trò tự cấp khi vào máy chủ (Join Roles)' %></h3>
+          <p class="field-help"><%= en ? 'Automatically assign these safe roles whenever a new member joins (like Sapphire Join Roles).' : 'Tự động gán các vai trò an toàn này ngay khi thành viên mới gia nhập (giống Join Roles của Sapphire).' %></p>
+          <select multiple name="joinRoles" hidden></select>
+          <div class="choice-list" data-choice-list="joinRoles" role="group" aria-label="<%= en ? 'Auto Join Roles' : 'Vai trò tự cấp khi vào máy chủ' %>"></div>
+        </div>
       </section>
+
       <section class="panel tab-panel" id="panel-level" role="tabpanel" aria-labelledby="tab-level" hidden>
         <div class="panel-header-toolbar">
           <div class="panel-header-content">
-            <p class="eyebrow">Cùng nhau tiến xa hơn</p>
-            <h2>Cấp độ &amp; Điểm kinh nghiệm</h2>
-            <p class="muted">Điểm kinh nghiệm (XP) giúp thành viên lên cấp khi trò chuyện và tham gia phòng thoại.</p>
+            <p class="eyebrow"><%= en ? 'GROW TOGETHER' : 'Cùng nhau tiến xa hơn' %></p>
+            <h2><%= en ? 'Levels & Experience Points' : 'Cấp độ & Điểm kinh nghiệm' %></h2>
+            <p class="muted"><%= en ? 'Members earn XP by chatting and joining voice rooms to climb ranks.' : 'Điểm kinh nghiệm (XP) giúp thành viên lên cấp khi trò chuyện và tham gia phòng thoại.' %></p>
           </div>
-          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-level" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-level" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
         </div>
         <div class="panel-guide-box" id="guide-level" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn cài đặt Cấp độ &amp; Điểm XP</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-level" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'Levels & XP Setup Guide' : 'Hướng dẫn cài đặt Cấp độ & Điểm XP' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-level" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
-              <li><strong>Cách giữ phần thưởng:</strong>
-                <ul>
-                  <li><em>Giữ tất cả vai trò:</em> Thành viên tích lũy toàn bộ vai trò các mốc trước đó khi lên cấp mới.</li>
-                  <li><em>Chỉ giữ vai trò cao nhất:</em> Bot tự động gỡ vai trò cũ và trao vai trò cao nhất đạt được, giúp danh sách vai trò gọn gàng.</li>
-                </ul>
-              </li>
-              <li><strong>Điểm từ tin nhắn:</strong> Thành viên gửi tin nhắn trong các kênh hợp lệ nhận ngẫu nhiên trong khoảng điểm ít nhất và nhiều nhất. Đặt thời gian chờ để hạn chế spam.</li>
-              <li><strong>Điểm từ phòng thoại:</strong> Tự động cộng điểm mỗi phút cho thành viên tham gia phòng voice đủ số người tối thiểu, không tắt mic hay tai nghe.</li>
-              <li><strong>Lưu thay đổi:</strong> Bấm <strong>Lưu thay đổi</strong> để áp dụng thiết lập.</li>
+              <li><strong>Cách giữ phần thưởng:</strong> <em>Giữ tất cả vai trò</em> (tích lũy) hoặc <em>Chỉ giữ vai trò cao nhất</em> (thay thế vai trò cũ).</li>
+              <li><strong>Điểm từ tin nhắn:</strong> Thành viên nhận ngẫu nhiên trong khoảng min–max với thời gian chờ chống spam.</li>
+              <li><strong>Điểm từ phòng thoại:</strong> Tự động cộng mỗi phút khi có đủ số người tối thiểu, không tắt mic/tai nghe.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Reward mode:</strong> Choose <em>Keep all earned roles</em> (stacking) or <em>Keep highest role only</em> (replace older tiers).</li>
+              <li><strong>Chat XP:</strong> Random XP between min and max per valid message, bounded by cooldown.</li>
+              <li><strong>Voice XP:</strong> Awarded per full active minute when enough unmuted, undeafened members are present.</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <label>Cách giữ phần thưởng<select name="levelMode"><option value="unlimited">Giữ tất cả vai trò đã đạt</option><option value="role_mapping">Chỉ giữ vai trò thưởng cao nhất</option></select></label><p class="field-help">Nếu chỉ giữ vai trò cao nhất, hãy thêm ít nhất một phần thưởng ở mục Phần thưởng vai trò. Cấp độ vẫn tăng sau mốc thưởng cuối cùng.</p>
-        <h3>Điểm từ tin nhắn</h3><div class="fields-grid"><label>Điểm ít nhất mỗi lần<input name="xpSettings.chat.min" type="number" min="0" max="10000" required></label><label>Điểm nhiều nhất mỗi lần<input name="xpSettings.chat.max" type="number" min="0" max="10000" required></label><label>Thời gian chờ giữa hai lần nhận điểm (giây)<input name="xpSettings.chat.cooldownSeconds" type="number" min="1" max="86400" required></label></div>
-        <h3>Điểm từ phòng thoại</h3><div class="fields-grid"><label>Điểm mỗi phút<input name="xpSettings.voice.rewardPerMinute" type="number" min="0" max="10000" required></label><label>Số người cùng tham gia tối thiểu<input name="xpSettings.voice.minChannelMembers" type="number" min="2" max="100" required></label></div><p class="field-help">Chỉ tính người không tắt mic, không tắt tai nghe và không bị máy chủ tắt tiếng. Bot và người ở kênh chờ vắng mặt không được tính.</p>
+        <label><%= en ? 'Reward retention mode' : 'Cách giữ phần thưởng' %><select name="levelMode"><option value="unlimited"><%= en ? 'Keep all earned roles' : 'Giữ tất cả vai trò đã đạt' %></option><option value="role_mapping"><%= en ? 'Keep highest reward role only' : 'Chỉ giữ vai trò thưởng cao nhất' %></option></select></label><p class="field-help"><%= en ? 'Highest-only mode requires at least one reward in Role Rewards. Levels continue rising past the last reward.' : 'Nếu chỉ giữ vai trò cao nhất, hãy thêm ít nhất một phần thưởng ở mục Phần thưởng vai trò. Cấp độ vẫn tăng sau mốc thưởng cuối cùng.' %></p>
+        <h3><%= en ? 'Text chat XP' : 'Điểm từ tin nhắn' %></h3><div class="fields-grid"><label><%= en ? 'Min XP per message' : 'Điểm ít nhất mỗi lần' %><input name="xpSettings.chat.min" type="number" min="0" max="10000" required></label><label><%= en ? 'Max XP per message' : 'Điểm nhiều nhất mỗi lần' %><input name="xpSettings.chat.max" type="number" min="0" max="10000" required></label><label><%= en ? 'Cooldown (seconds)' : 'Thời gian chờ giữa hai lần nhận điểm (giây)' %><input name="xpSettings.chat.cooldownSeconds" type="number" min="1" max="86400" required></label></div>
+        <h3><%= en ? 'Voice channel XP' : 'Điểm từ phòng thoại' %></h3><div class="fields-grid"><label><%= en ? 'XP per minute' : 'Điểm mỗi phút' %><input name="xpSettings.voice.rewardPerMinute" type="number" min="0" max="10000" required></label><label><%= en ? 'Minimum active members' : 'Số người cùng tham gia tối thiểu' %><input name="xpSettings.voice.minChannelMembers" type="number" min="2" max="100" required></label></div><p class="field-help"><%= en ? 'Only counts unmuted, undeafened non-bot members outside the AFK channel.' : 'Chỉ tính người không tắt mic, không tắt tai nghe và không bị máy chủ tắt tiếng. Bot và người ở kênh chờ vắng mặt không được tính.' %></p>
       </section>
+
       <section class="panel tab-panel" id="panel-roles" role="tabpanel" aria-labelledby="tab-roles" hidden>
         <div class="panel-header-toolbar">
           <div class="panel-header-content">
-            <p class="eyebrow">Mỗi cột mốc, một danh hiệu</p>
-            <h2>Phần thưởng vai trò</h2>
-            <p class="muted">Chọn cấp độ cần đạt và vai trò sẽ trao. Ví dụ: đạt cấp 5 để nhận vai trò Thành viên tích cực.</p>
+            <p class="eyebrow"><%= en ? 'MILESTONE TITLES' : 'Mỗi cột mốc, một danh hiệu' %></p>
+            <h2><%= t('settings.tab.roles') %></h2>
+            <p class="muted"><%= en ? 'Pick the required level and Discord role to grant automatically.' : 'Chọn cấp độ cần đạt và vai trò sẽ trao. Ví dụ: đạt cấp 5 để nhận vai trò Thành viên tích cực.' %></p>
           </div>
-          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-roles" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-roles" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
         </div>
         <div class="panel-guide-box" id="guide-roles" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn cài đặt Phần thưởng vai trò</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-roles" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'Role Rewards Setup Guide' : 'Hướng dẫn cài đặt Phần thưởng vai trò' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-roles" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
-              <li><strong>Bước 1 — Tạo vai trò trong Discord:</strong> Mở Discord → <em>Cài đặt máy chủ</em> → <em>Vai trò</em> → Tạo các role bạn muốn trao thưởng.</li>
-              <li><strong>Bước 2 — Sắp xếp vị trí vai trò (Rất quan trọng):</strong> Trong danh sách vai trò Discord, kéo vai trò của <strong>Hutao-Chan</strong> nằm <strong>TRÊN</strong> các vai trò muốn trao. Nếu vai trò bot nằm dưới, bot sẽ không có quyền trao vai trò cho thành viên.</li>
-              <li><strong>Bước 3 — Thêm mốc thưởng:</strong> Bấm <strong>+ Thêm phần thưởng</strong>, nhập cấp độ yêu cầu và chọn vai trò tương ứng.</li>
-              <li><strong>Bước 4 — Lưu cấu hình:</strong> Bấm <strong>Lưu thay đổi</strong>. Khi thành viên tích lũy đủ XP lên cấp, bot sẽ tự động trao vai trò.</li>
+              <li><strong>Bước 1 — Tạo vai trò trong Discord:</strong> Mở <em>Cài đặt máy chủ → Vai trò</em> và tạo các role muốn trao thưởng.</li>
+              <li><strong>Bước 2 — Kéo role bot lên trên:</strong> Đặt role của <strong>Hutao-Chan</strong> cao hơn các role thưởng.</li>
+              <li><strong>Bước 3 — Thêm mốc &amp; Lưu:</strong> Bấm <strong>+ Thêm phần thưởng</strong>, chọn cấp + vai trò rồi bấm <strong>Lưu thay đổi</strong>.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Step 1 — Create roles in Discord:</strong> Open <em>Server Settings → Roles</em> and create your reward roles.</li>
+              <li><strong>Step 2 — Check hierarchy:</strong> Drag <strong>Hutao-Chan</strong>'s role <strong>above</strong> all reward roles.</li>
+              <li><strong>Step 3 — Add &amp; Save:</strong> Click <strong>+ Add reward</strong>, enter level + role, and click <strong>Save changes</strong>.</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <p class="field-help">Tạo vai trò trước trong Discord → Cài đặt máy chủ → Vai trò. Kéo vai trò của Hutao-Chan lên trên các vai trò muốn trao thưởng.</p><div id="role-rewards"></div><button type="button" id="add-role" class="button secondary">+ Thêm phần thưởng</button><p class="field-help">Vai trò được cập nhật khi thành viên nhận điểm lần tiếp theo. Xóa phần thưởng ở đây không gỡ vai trò đã trao.</p>
+        <p class="field-help"><%= en ? 'Create roles in Discord first and drag Hutao-Chan above them.' : 'Tạo vai trò trước trong Discord → Cài đặt máy chủ → Vai trò. Kéo vai trò của Hutao-Chan lên trên các vai trò muốn trao thưởng.' %></p><div id="role-rewards"></div><button type="button" id="add-role" class="button secondary"><%= en ? '+ Add reward' : '+ Thêm phần thưởng' %></button><p class="field-help"><%= en ? 'Roles sync on next XP gain. Removing a reward here does not revoke already granted roles.' : 'Vai trò được cập nhật khi thành viên nhận điểm lần tiếp theo. Xóa phần thưởng ở đây không gỡ vai trò đã trao.' %></p>
       </section>
+
       <section class="panel tab-panel" id="panel-channels" role="tabpanel" aria-labelledby="tab-channels" hidden>
         <div class="panel-header-toolbar">
           <div class="panel-header-content">
-            <p class="eyebrow">Những tin vui của máy chủ</p>
-            <h2>Kênh thông báo</h2>
-            <p class="muted">Chọn kênh phù hợp để gửi thông báo chúc mừng mỗi khi có thành viên lên cấp.</p>
+            <p class="eyebrow"><%= en ? 'SERVER MILESTONES' : 'Những tin vui của máy chủ' %></p>
+            <h2><%= t('settings.tab.channels') %></h2>
+            <p class="muted"><%= en ? 'Pick where level-up congratulations are posted.' : 'Chọn kênh phù hợp để gửi thông báo chúc mừng mỗi khi có thành viên lên cấp.' %></p>
           </div>
-          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-channels" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-channels" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
         </div>
         <div class="panel-guide-box" id="guide-channels" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn cài đặt Kênh thông báo</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-channels" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'Announcement Channels Guide' : 'Hướng dẫn cài đặt Kênh thông báo' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-channels" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
-              <li><strong>Chọn nơi gửi thông báo lên cấp:</strong>
-                <ul>
-                  <li><em>Kênh trò chuyện mà thành viên vừa nhắn (mặc định):</em> Bot sẽ chúc mừng trực tiếp tại kênh người đó vừa gửi tin nhắn lên cấp.</li>
-                  <li><em>Kênh riêng (ví dụ <code>#lên-cấp</code>):</em> Toàn bộ thông báo lên cấp (bao gồm cả khi lên cấp từ voice) sẽ tập trung về kênh này, tránh làm ngắt quãng các kênh chat khác.</li>
-                </ul>
-              </li>
-              <li><strong>Quyền hạn bot:</strong> Đảm bảo bot có quyền <em>Xem kênh</em> và <em>Gửi tin nhắn</em> tại kênh đã chọn.</li>
-              <li><strong>Lưu thay đổi:</strong> Bấm <strong>Lưu thay đổi</strong> để áp dụng.</li>
+              <li><strong>Chọn nơi gửi:</strong> Gửi ngay tại kênh thành viên vừa nhắn hoặc tập trung vào kênh riêng như <code>#rank-up</code> (gửi cả khi lên cấp từ voice).</li>
+              <li><strong>Lưu thay đổi:</strong> Đảm bảo bot có quyền gửi tin ở kênh đã chọn rồi bấm <strong>Lưu thay đổi</strong>.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Choose destination:</strong> Post in the member's current chat channel, or pick a dedicated channel like <code>#rank-up</code> (also covers voice level-ups).</li>
+              <li><strong>Save changes:</strong> Ensure the bot can view and send messages in the chosen channel.</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <label>Gửi lời chúc mừng lên cấp tại<select name="levelUpChannelId" data-channel="text"><option value="">Kênh trò chuyện mà thành viên vừa nhắn</option></select></label><p class="field-help">Chọn một kênh riêng nếu bạn muốn thông báo cả những lần lên cấp nhờ phòng thoại. Kênh chào mừng và tạm biệt được chọn ở mục Chào đón & Tạm biệt.</p>
+        <label><%= en ? 'Send level-up announcements to' : 'Gửi lời chúc mừng lên cấp tại' %><select name="levelUpChannelId" data-channel="text"><option value=""><%= en ? 'Current chat channel' : 'Kênh trò chuyện mà thành viên vừa nhắn' %></option></select></label><p class="field-help"><%= en ? 'Pick a dedicated channel to also announce voice level-ups.' : 'Chọn một kênh riêng nếu bạn muốn thông báo cả những lần lên cấp nhờ phòng thoại. Kênh chào mừng và tạm biệt được chọn ở mục Chào đón & Tạm biệt.' %></p>
       </section>
+
       <section class="panel tab-panel" id="panel-achievements" role="tabpanel" aria-labelledby="tab-achievements" hidden>
         <div class="panel-header-toolbar">
           <div class="panel-header-content">
-            <p class="eyebrow">Lưu lại những dấu mốc</p>
-            <h2>Thành tựu &amp; Huy hiệu</h2>
-            <p class="muted">Thành viên dùng <strong>/profile</strong> để xem huy hiệu và tiến độ. Huy hiệu được giữ qua các mùa, riêng cho từng máy chủ.</p>
+            <p class="eyebrow"><%= en ? 'PERMANENT BADGES' : 'Lưu lại những dấu mốc' %></p>
+            <h2><%= t('settings.tab.achievements') %></h2>
+            <p class="muted"><%- en ? 'Members run <strong>/profile</strong> to view badges and progress. Badges stay permanently per server.' : 'Thành viên dùng <strong>/profile</strong> để xem huy hiệu và tiến độ. Huy hiệu được giữ qua các mùa, riêng cho từng máy chủ.' %></p>
           </div>
-          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-achievements" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn sử dụng</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-achievements" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideUseBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
         </div>
         <div class="panel-guide-box" id="guide-achievements" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn về Thành tựu &amp; Huy hiệu</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-achievements" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'About Achievements & Badges' : 'Hướng dẫn về Thành tựu & Huy hiệu' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-achievements" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
-              <li><strong>Cơ chế tự động:</strong> Khi thành viên hoạt động trong máy chủ đạt các cột mốc tương ứng (số tin nhắn, giờ phòng thoại, chuỗi ngày chat liên tục, cú đêm...), bot sẽ tự trao huy hiệu.</li>
-              <li><strong>Xem hồ sơ cá nhân:</strong> Thành viên dùng lệnh <code>/profile</code> trên Discord để ngắm bộ sưu tập huy hiệu, cấp độ và thanh tiến trình của mình.</li>
-              <li><strong>Lưu giữ vĩnh viễn:</strong> Huy hiệu đạt được sẽ được lưu giữ vĩnh viễn trên máy chủ của bạn, không bị đặt lại khi qua mùa giải mới.</li>
+              <li><strong>Tự động mở khóa:</strong> Thành viên đạt mốc tin nhắn, giờ voice, cú đêm hoặc top 1 mùa giải sẽ tự nhận huy hiệu.</li>
+              <li><strong>Xem hồ sơ:</strong> Dùng lệnh <code>/profile</code> trong Discord để xem tiến trình và bộ sưu tập.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Automatic unlocks:</strong> Members earn badges automatically for messages, voice hours, night activity, and seasonal #1 finishes.</li>
+              <li><strong>View showcase:</strong> Use <code>/profile</code> in Discord to inspect progress and unlocked badges.</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <p class="field-help">Chat áp dụng thời gian chờ nhận XP; voice chỉ tính phút hoạt động hợp lệ. Mốc chat/voice có thể mở từ dữ liệu đã có khi thành viên xem hồ sơ. Cú đêm và BXH mùa bắt đầu ghi nhận từ khi bật tính năng.</p>
+        <p class="field-help"><%= en ? 'Chat cooldown and valid voice rules apply. Unlocked badges never reset across seasons.' : 'Chat áp dụng thời gian chờ nhận XP; voice chỉ tính phút hoạt động hợp lệ. Mốc chat/voice có thể mở từ dữ liệu đã có khi thành viên xem hồ sơ. Cú đêm và BXH mùa bắt đầu ghi nhận từ khi bật tính năng.' %></p>
         <div id="achievement-catalog" class="achievement-list" aria-live="polite"></div>
       </section>
+
       <section class="panel tab-panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" hidden>
         <div class="panel-header-toolbar">
           <div class="panel-header-content">
-            <p class="eyebrow">Tìm những người cùng sở thích</p>
-            <h2>Role game tự chọn</h2>
-            <p class="muted">Tạo bảng chọn để thành viên tự nhận vai trò game yêu thích chỉ bằng một cú nhấp.</p>
+            <p class="eyebrow"><%= en ? 'FIND TEAMMATES' : 'Tìm những người cùng sở thích' %></p>
+            <h2><%= en ? 'Self-Service Game Roles' : 'Role game tự chọn' %></h2>
+            <p class="muted"><%= en ? 'Let members self-assign game roles via /games or an interactive dropdown panel.' : 'Tạo bảng chọn để thành viên tự nhận vai trò game yêu thích chỉ bằng một cú nhấp.' %></p>
           </div>
-          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-games" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-games" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
         </div>
         <div class="panel-guide-box" id="guide-games" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn cài đặt Role game tự chọn</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-games" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'Game Roles Setup Guide' : 'Hướng dẫn cài đặt Role game tự chọn' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-games" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
-              <li><strong>Bước 1 — Chuẩn bị vai trò:</strong> Tạo các vai trò đại diện cho game trong Discord (ví dụ: Genshin Impact, Liên Minh, Valorant...). Role game không được chứa quyền quản trị và phải nằm dưới role của Hutao-Chan.</li>
-              <li><strong>Bước 2 — Thêm game:</strong> Bật công tắc <em>Cho thành viên tự chọn game</em>, bấm <strong>+ Thêm game</strong>, đặt tên hiển thị và chọn vai trò tương ứng.</li>
-              <li><strong>Bước 3 — Chế độ chọn:</strong> Chọn <em>Được chọn nhiều game</em> (nếu muốn thành viên nhận được nhiều role) hoặc <em>Chỉ chọn một game</em>.</li>
-              <li><strong>Bước 4 — Lưu cấu hình:</strong> Bấm <strong>Lưu thay đổi</strong> ở thanh dưới cùng.</li>
-              <li><strong>Bước 5 — Đăng bảng chọn:</strong> Chọn kênh văn bản trong phần <em>Đăng bảng chọn vào kênh</em> rồi bấm <strong>Đăng bảng chọn game →</strong>. Thành viên chỉ cần bấm nút để nhận hoặc gỡ role mọi lúc! Ngoài ra thành viên cũng có thể dùng lệnh <code>/games</code>.</li>
+              <li><strong>Bước 1 — Thêm game:</strong> Bật công tắc, bấm <strong>+ Thêm game</strong>, đặt tên và chọn vai trò không có quyền quản trị.</li>
+              <li><strong>Bước 2 — Lưu &amp; Đăng bảng:</strong> Bấm <strong>Lưu thay đổi</strong>, chọn kênh rồi bấm <strong>Đăng bảng chọn game →</strong> hoặc để thành viên dùng <code>/games</code>.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Step 1 — Add games:</strong> Toggle on, click <strong>+ Add game</strong>, enter a display label, and pick a safe non-staff role.</li>
+              <li><strong>Step 2 — Save &amp; Publish:</strong> Click <strong>Save changes</strong>, pick a channel, and click <strong>Publish game panel →</strong> (or members can run <code>/games</code>).</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <label class="toggle-row"><span>Cho thành viên tự chọn game</span><input type="checkbox" name="gameRoles.enabled" class="switch"></label>
-        <label>Cách chọn game<select name="gameRoles.mode"><option value="multiple">Được chọn nhiều game</option><option value="single">Chỉ chọn một game</option></select></label>
-        <p class="field-help">Tạo role trước trong Discord rồi thêm vào danh sách dưới đây (tối đa 25 game). Role game không được có quyền quản trị/điều hành hoặc trùng role cấp bậc.</p>
-        <div id="game-roles"></div><button type="button" id="add-game-role" class="button secondary">+ Thêm game</button>
-        <p class="field-help">Sau khi lưu, thành viên dùng <strong>/games</strong> để tự nhận/gỡ role. Bảng chọn hoạt động sau khi bot khởi động lại; nếu đổi danh sách game, hãy đăng lại bảng chọn.</p>
-        <div class="game-panel-publish"><h3>Đăng bảng chọn vào kênh</h3>
-          <label>Kênh đăng bảng chọn<select id="game-panel-channel" data-channel="text"><option value="">Chọn kênh văn bản</option></select></label>
-          <button type="button" id="publish-game-panel" class="button secondary">Đăng bảng chọn game →</button>
-          <p id="game-panel-status" role="status" class="field-help">Lưu cấu hình trước khi đăng bảng chọn.</p>
+        <label class="toggle-row"><span><%= en ? 'Allow members to self-assign game roles' : 'Cho thành viên tự chọn game' %></span><input type="checkbox" name="gameRoles.enabled" class="switch"></label>
+        <label><%= en ? 'Selection mode' : 'Cách chọn game' %><select name="gameRoles.mode"><option value="multiple"><%= en ? 'Multiple games allowed' : 'Được chọn nhiều game' %></option><option value="single"><%= en ? 'Single game only' : 'Chỉ chọn một game' %></option></select></label>
+        <p class="field-help"><%= en ? 'Up to 25 safe roles (must sit below Hutao-Chan and not overlap rank roles).' : 'Tạo role trước trong Discord rồi thêm vào danh sách dưới đây (tối đa 25 game). Role game không được có quyền quản trị/điều hành hoặc trùng role cấp bậc.' %></p>
+        <div id="game-roles"></div><button type="button" id="add-game-role" class="button secondary"><%= en ? '+ Add game' : '+ Thêm game' %></button>
+        <p class="field-help"><%- en ? 'Members can run <strong>/games</strong> anytime after saving. Repost the panel if you edit the game list.' : 'Sau khi lưu, thành viên dùng <strong>/games</strong> để tự nhận/gỡ role. Bảng chọn hoạt động sau khi bot khởi động lại; nếu đổi danh sách game, hãy đăng lại bảng chọn.' %></p>
+        <div class="game-panel-publish"><h3><%= en ? 'Publish dropdown panel to channel' : 'Đăng bảng chọn vào kênh' %></h3>
+          <label><%= en ? 'Target channel' : 'Kênh đăng bảng chọn' %><select id="game-panel-channel" data-channel="text"><option value=""><%= en ? 'Select text channel' : 'Chọn kênh văn bản' %></option></select></label>
+          <button type="button" id="publish-game-panel" class="button secondary"><%= en ? 'Publish game panel →' : 'Đăng bảng chọn game →' %></button>
+          <p id="game-panel-status" role="status" class="field-help"><%= en ? 'Save changes before publishing the panel.' : 'Lưu cấu hình trước khi đăng bảng chọn.' %></p>
         </div>
       </section>
+
+      <section class="panel tab-panel" id="panel-reaction-roles" role="tabpanel" aria-labelledby="tab-reaction-roles" data-standalone-section hidden>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow"><%= en ? 'REACT FOR ROLES' : 'Thả biểu cảm nhận vai trò' %></p>
+            <h2>Reaction Roles</h2>
+            <p class="muted"><%= en ? 'Build emoji reaction role Embeds just like Sapphire (supports custom server emojis and Unicode emojis).' : 'Tạo bảng Embed thả emoji để nhận/gỡ vai trò ngay trong kênh giống Sapphire (hỗ trợ cả emoji custom của server).' %></p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-reaction-roles" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-reaction-roles" hidden>
+          <div class="guide-box-header">
+            <h4>✦ <%= en ? 'Reaction Roles Setup Guide' : 'Hướng dẫn cài đặt Reaction Roles' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-reaction-roles" aria-label="<%= t('settings.closeGuide') %>">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <% if (!en) { %>
+            <ol class="guide-step-list">
+              <li><strong>Bước 1 — Tạo hoặc chọn bảng:</strong> Chọn bảng có sẵn hoặc bấm <em>+ Tạo bảng mới</em>.</li>
+              <li><strong>Bước 2 — Ghép Emoji &amp; Vai trò:</strong> Chọn emoji server từ menu nhanh hoặc nhập emoji Unicode/custom, rồi chọn vai trò (tối đa 20 mục).</li>
+              <li><strong>Bước 3 — Lưu &amp; Đăng:</strong> Chọn kênh (vd <code>#role-game</code>) rồi bấm <strong>Đăng / Cập nhật lên Discord →</strong> để bot tự gửi Embed và thả sẵn toàn bộ reaction.</li>
+            </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Step 1 — Pick or create a panel:</strong> Select an existing panel on the left or click <em>+ New panel</em>.</li>
+              <li><strong>Step 2 — Map Emojis to Roles:</strong> Pick a custom server emoji or enter a Unicode emoji and pair it with a safe role (up to 20 per panel).</li>
+              <li><strong>Step 3 — Save &amp; Publish:</strong> Choose a channel (e.g. <code>#role-game</code>) and click <strong>Publish / Update in Discord →</strong>. The bot will post the Embed and pre-react automatically!</li>
+            </ol>
+            <% } %>
+          </div>
+        </div>
+        <div class="standalone-split">
+          <div class="standalone-list-col">
+            <div class="standalone-list-head"><h3><%= en ? 'Panels' : 'Danh sách bảng' %></h3><button type="button" id="rr-new" class="button secondary"><%= en ? '+ New panel' : '+ Tạo bảng mới' %></button></div>
+            <div id="rr-list" class="standalone-card-list" aria-live="polite"><%= en ? 'Loading…' : 'Đang tải…' %></div>
+          </div>
+          <div class="standalone-editor-col">
+            <h3 id="rr-editor-heading"><%= en ? 'Edit Reaction Role Panel' : 'Chỉnh sửa bảng Reaction Roles' %></h3>
+            <input type="hidden" id="rr-id">
+            <div class="fields-grid">
+              <label><%= en ? 'Panel name' : 'Tên bảng quản lý' %><input type="text" id="rr-name" maxlength="100" placeholder="<%= en ? 'e.g. Pick Role Game' : 'Ví dụ: Pick Role Game' %>"></label>
+              <label><%= en ? 'Selection mode' : 'Chế độ chọn' %><select id="rr-mode"><option value="multiple"><%= en ? 'Multiple roles allowed' : 'Được nhận nhiều vai trò' %></option><option value="single"><%= en ? 'Single role per panel' : 'Chỉ giữ 1 vai trò trong bảng' %></option></select></label>
+            </div>
+            <div class="fields-grid">
+              <label><%= en ? 'Embed title' : 'Tiêu đề Embed' %><input type="text" id="rr-title" maxlength="256" placeholder="Pick Role Game"></label>
+              <label><%= en ? 'Embed color (#RRGGBB)' : 'Màu khung (#RRGGBB)' %><input type="text" id="rr-color" maxlength="7" value="#0099ff" placeholder="#0099ff"></label>
+            </div>
+            <label><%= en ? 'Embed description' : 'Mô tả Embed' %><textarea id="rr-description" rows="3" maxlength="4000" placeholder="<%= en ? 'React to assign a role, unreact to remove it' : 'React để lấy và bỏ react để gỡ role' %>"></textarea></label>
+            <label><%= en ? 'Role list field heading' : 'Tiêu đề mục danh sách' %><input type="text" id="rr-field-title" maxlength="256" value="React to this message to assign yourself roles"></label>
+            <div class="fields-grid">
+              <label><%= en ? 'Target channel' : 'Kênh đăng bảng' %><select id="rr-channel" data-channel="text"><option value=""><%= en ? 'Select text channel' : 'Chọn kênh văn bản' %></option></select></label>
+              <label><%= en ? 'Message ID (blank for new)' : 'ID tin nhắn (để trống nếu gửi mới)' %><input type="text" id="rr-message-id" placeholder="<%= en ? 'Auto-filled after publish' : 'Tự động điền sau khi đăng' %>"></label>
+            </div>
+            <h4><%= en ? 'Emoji → Role mappings (max 20)' : 'Danh sách Emoji → Vai trò (tối đa 20)' %></h4>
+            <div id="rr-items"></div>
+            <button type="button" id="rr-add-item" class="button secondary"><%= en ? '+ Add emoji & role' : '+ Thêm emoji & vai trò' %></button>
+            <div class="inline-action-row">
+              <button type="button" id="rr-save" class="button primary"><%= en ? 'Save panel' : 'Lưu bảng Reaction' %></button>
+              <button type="button" id="rr-publish" class="button secondary"><%= en ? 'Publish / Update in Discord →' : 'Đăng / Cập nhật lên Discord →' %></button>
+              <button type="button" id="rr-delete" class="button danger" hidden><%= en ? 'Delete panel' : 'Xóa bảng' %></button>
+            </div>
+            <p id="rr-status" class="field-help" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel tab-panel" id="panel-messages" role="tabpanel" aria-labelledby="tab-messages" data-standalone-section hidden>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow"><%= en ? 'CUSTOM EMBED BUILDER' : 'Soạn thông báo chuyên nghiệp' %></p>
+            <h2><%= t('settings.tab.messages') %></h2>
+            <p class="muted"><%= en ? 'Design reusable announcement, rule, or guide Embeds and send or edit them directly in Discord.' : 'Thiết kế mẫu thông báo, nội quy hoặc hướng dẫn bằng khung Embed đẹp như Sapphire rồi gửi hoặc chỉnh sửa trực tiếp trên Discord.' %></p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-messages" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideUseBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-messages" hidden>
+          <div class="guide-box-header">
+            <h4>✦ <%= en ? 'Messages & Embed Builder Guide' : 'Hướng dẫn dùng Tin nhắn & Embed Builder' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-messages" aria-label="<%= t('settings.closeGuide') %>">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <% if (!en) { %>
+            <ol class="guide-step-list">
+              <li><strong>Soạn &amp; Lưu mẫu:</strong> Đặt tên, nhập tiêu đề, mô tả, màu, ảnh và fields rồi bấm <strong>Lưu mẫu tin</strong>.</li>
+              <li><strong>Gửi hoặc chỉnh sửa tại chỗ:</strong> Chọn kênh gửi mới, hoặc dán <em>ID tin nhắn cũ do Hutao-Chan gửi</em> để cập nhật ngay mà không trôi kênh.</li>
+            </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Draft &amp; Save:</strong> Name your template, fill in title, description, color, images, and fields, then click <strong>Save template</strong>.</li>
+              <li><strong>Send or edit in place:</strong> Choose a channel to post a new message, or enter an existing Hutao-Chan <em>Message ID</em> to edit it cleanly in place.</li>
+            </ol>
+            <% } %>
+          </div>
+        </div>
+        <div class="standalone-split">
+          <div class="standalone-list-col">
+            <div class="standalone-list-head"><h3><%= en ? 'Saved templates' : 'Mẫu đã lưu' %></h3><button type="button" id="cm-new" class="button secondary"><%= en ? '+ New template' : '+ Tạo mẫu mới' %></button></div>
+            <div id="cm-list" class="standalone-card-list" aria-live="polite"><%= en ? 'Loading…' : 'Đang tải…' %></div>
+          </div>
+          <div class="standalone-editor-col">
+            <h3 id="cm-editor-heading"><%= en ? 'Compose message template' : 'Soạn mẫu tin nhắn' %></h3>
+            <input type="hidden" id="cm-id">
+            <div class="fields-grid">
+              <label><%= en ? 'Template name' : 'Tên mẫu quản lý' %><input type="text" id="cm-name" maxlength="100" placeholder="<%= en ? 'e.g. Server Rules' : 'Ví dụ: Nội quy máy chủ' %>"></label>
+              <label><%= en ? 'Embed color (#RRGGBB)' : 'Màu khung (#RRGGBB)' %><input type="text" id="cm-color" maxlength="7" value="#b31e1e"></label>
+            </div>
+            <label><%= en ? 'Plain text above Embed (optional)' : 'Nội dung ngoài khung (tùy chọn)' %><textarea id="cm-content" rows="2" maxlength="2000" placeholder="<%= en ? 'Optional text displayed above the Embed...' : 'Văn bản hiển thị phía trên Embed...' %>"></textarea></label>
+            <label class="checkbox-row"><input type="checkbox" id="cm-use-embed" checked> <%= en ? 'Include Embed card' : 'Kèm khung Embed' %></label>
+            <label><%= en ? 'Embed title' : 'Tiêu đề Embed' %><input type="text" id="cm-title" maxlength="256" placeholder="<%= en ? 'Important announcement' : 'Thông báo quan trọng' %>"></label>
+            <label><%= en ? 'Embed description' : 'Mô tả Embed' %><textarea id="cm-description" rows="4" maxlength="4000" placeholder="<%= en ? 'Supports **bold**, *italic*, bullet lists...' : 'Hỗ trợ **in đậm**, *in nghiêng*, gạch đầu dòng...' %>"></textarea></label>
+            <div class="fields-grid">
+              <label><%= en ? 'Large image URL (HTTPS)' : 'Ảnh lớn (HTTPS)' %><input type="url" id="cm-image" maxlength="500" placeholder="https://..."></label>
+              <label><%= en ? 'Thumbnail URL (HTTPS)' : 'Ảnh nhỏ góc phải (HTTPS)' %><input type="url" id="cm-thumb" maxlength="500" placeholder="https://..."></label>
+            </div>
+            <label><%= en ? 'Footer text' : 'Chân trang (Footer)' %><input type="text" id="cm-footer" maxlength="200" placeholder="phong love hutao chan"></label>
+            <h4><%= en ? 'Fields (max 10)' : 'Các mục con (Fields, tối đa 10)' %></h4>
+            <div id="cm-fields"></div>
+            <button type="button" id="cm-add-field" class="button secondary"><%= en ? '+ Add field' : '+ Thêm mục con' %></button>
+            <div class="embed-live-preview" id="cm-preview">
+              <div class="embed-live-bar" id="cm-preview-bar"></div>
+              <div class="embed-live-body">
+                <p id="cm-preview-content" class="muted"></p>
+                <h4 id="cm-preview-title"><%= en ? 'Embed Preview' : 'Xem trước Embed' %></h4>
+                <p id="cm-preview-desc"><%= en ? 'Enter a title or description to preview your Embed.' : 'Nhập tiêu đề hoặc mô tả để xem trước khung tin nhắn.' %></p>
+                <div id="cm-preview-fields" class="embed-live-fields"></div>
+                <small id="cm-preview-footer" class="muted"></small>
+              </div>
+            </div>
+            <div class="fields-grid">
+              <label><%= en ? 'Target channel' : 'Kênh gửi tin' %><select id="cm-channel" data-channel="text"><option value=""><%= en ? 'Select text channel' : 'Chọn kênh văn bản' %></option></select></label>
+              <label><%= en ? 'Edit existing Message ID (optional)' : 'Sửa tin nhắn cũ theo ID (tùy chọn)' %><input type="text" id="cm-edit-msg-id" placeholder="<%= en ? 'Leave empty to post new message' : 'Để trống nếu gửi tin mới' %>"></label>
+            </div>
+            <div class="inline-action-row">
+              <button type="button" id="cm-save" class="button primary"><%= en ? 'Save template' : 'Lưu mẫu tin' %></button>
+              <button type="button" id="cm-send" class="button secondary"><%= en ? 'Send / Update in Discord →' : 'Gửi / Cập nhật lên Discord →' %></button>
+              <button type="button" id="cm-delete" class="button danger" hidden><%= en ? 'Delete template' : 'Xóa mẫu' %></button>
+            </div>
+            <p id="cm-status" class="field-help" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel tab-panel" id="panel-automod" role="tabpanel" aria-labelledby="tab-automod" hidden>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow"><%= en ? 'AUTOMATIC PROTECTION' : 'Bảo vệ máy chủ tự động' %></p>
+            <h2><%= t('settings.tab.automod') %></h2>
+            <p class="muted"><%- en ? 'Automatically block spam, invite links, and banned words, and review <strong>/mod</strong> case history.' : 'Tự động chặn spam, link mời Discord, từ cấm và theo dõi hồ sơ lệnh <strong>/mod</strong> ngay trên Dashboard.' %></p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-automod" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-automod" hidden>
+          <div class="guide-box-header">
+            <h4>✦ <%= en ? 'Moderation & AutoMod Guide' : 'Hướng dẫn Kiểm duyệt & AutoMod' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-automod" aria-label="<%= t('settings.closeGuide') %>">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <% if (!en) { %>
+            <ol class="guide-step-list">
+              <li><strong>Bật AutoMod:</strong> Bật công tắc tổng, chọn các bộ lọc và hình thức xử lý (xóa, cảnh cáo, timeout).</li>
+              <li><strong>Miễn trừ:</strong> Admin và người có quyền <em>Quản lý tin nhắn</em> luôn được miễn trừ tự động.</li>
+              <li><strong>Lệnh Discord:</strong> <code>/mod warn</code>, <code>timeout</code>, <code>kick</code>, <code>ban</code>, <code>purge</code>, <code>lock</code>, <code>unlock</code>.</li>
+            </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Enable AutoMod:</strong> Turn on the master switch, select filters, and pick an action (delete, warn, or timeout).</li>
+              <li><strong>Exemptions:</strong> Administrators and users with <em>Manage Messages</em> are automatically exempt.</li>
+              <li><strong>Slash commands:</strong> <code>/mod warn</code>, <code>timeout</code>, <code>kick</code>, <code>ban</code>, <code>purge</code>, <code>lock</code>, <code>unlock</code>.</li>
+            </ol>
+            <% } %>
+          </div>
+        </div>
+        <label class="toggle-row"><span><%= en ? 'Enable AutoMod protection' : 'Bật hệ thống AutoMod tự động' %></span><input type="checkbox" name="autoMod.enabled" class="switch"></label>
+        <div class="fields-grid">
+          <label><%= en ? 'Violation action' : 'Hình thức xử lý vi phạm' %><select name="autoMod.action"><option value="delete"><%= en ? 'Delete message & notify' : 'Xóa tin nhắn & nhắc nhở' %></option><option value="warn"><%= en ? 'Delete & record warning' : 'Xóa tin & lưu cảnh cáo' %></option><option value="timeout"><%= en ? 'Delete & timeout member' : 'Xóa tin & tạm khóa nhắn tin (Timeout)' %></option></select></label>
+          <label><%= en ? 'Timeout duration (minutes)' : 'Thời lượng Timeout (phút)' %><input type="number" name="autoMod.timeoutMinutes" min="1" max="1440" required></label>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" name="autoMod.blockInvites"> <%= en ? 'Block external Discord invite links (discord.gg/...)' : 'Chặn link mời máy chủ Discord khác (discord.gg/...)' %></label>
+        <label class="checkbox-row"><input type="checkbox" name="autoMod.blockLinks"> <%= en ? 'Block all web links outside allowed domains' : 'Chặn tất cả liên kết web ngoài danh sách cho phép' %></label>
+        <label><%= en ? 'Allowed domains (comma or newline separated)' : 'Tên miền cho phép (phân cách bằng dấu phẩy hoặc xuống dòng)' %><textarea name="autoMod.allowedDomains" rows="2" placeholder="youtube.com, youtu.be, tenor.com, facebook.com, tiktok.com"></textarea></label>
+        <label><%= en ? 'Banned words (comma or newline separated)' : 'Danh sách từ cấm (phân cách bằng dấu phẩy hoặc xuống dòng)' %><textarea name="autoMod.badWords" rows="3" placeholder="<%= en ? 'Enter words to filter automatically...' : 'Nhập các từ ngữ muốn tự động lọc...' %>"></textarea></label>
+        <label class="checkbox-row"><input type="checkbox" name="autoMod.spamEnabled"> <%= en ? 'Enable rapid message anti-spam' : 'Bật chống spam gửi tin liên tục' %></label>
+        <div class="fields-grid">
+          <label><%= en ? 'Spam message threshold' : 'Ngưỡng số tin nhắn spam' %><input type="number" name="autoMod.spamMaxMessages" min="3" max="30" required></label>
+          <label><%= en ? 'Time window (seconds)' : 'Trong khoảng thời gian (giây)' %><input type="number" name="autoMod.spamWindowSeconds" min="2" max="60" required></label>
+          <label><%= en ? 'Max mentions / msg (0 = off)' : 'Giới hạn gắn thẻ / tin (0 = tắt)' %><input type="number" name="autoMod.maxMentions" min="0" max="50" required></label>
+        </div>
+        <h3><%= en ? 'AutoMod exempt channels' : 'Kênh miễn trừ AutoMod' %></h3>
+        <select multiple name="autoMod.ignoredChannels" data-channel="all" hidden></select>
+        <div class="choice-list" data-choice-list="autoMod.ignoredChannels" role="group" aria-label="<%= en ? 'AutoMod exempt channels' : 'Kênh miễn trừ AutoMod' %>"></div>
+        <h3><%= en ? 'AutoMod exempt roles' : 'Vai trò miễn trừ AutoMod' %></h3>
+        <select multiple name="autoMod.ignoredRoles" hidden></select>
+        <div class="choice-list" data-choice-list="autoMod.ignoredRoles" role="group" aria-label="<%= en ? 'AutoMod exempt roles' : 'Vai trò miễn trừ AutoMod' %>"></div>
+        <div class="message-settings">
+          <div class="standalone-list-head"><h3><%= en ? 'Recent Moderation Cases' : 'Hồ sơ kiểm duyệt gần đây (Mod Cases)' %></h3><button type="button" id="refresh-mod-cases" class="button secondary"><%= en ? 'Refresh ↻' : 'Làm mới ↻' %></button></div>
+          <div id="mod-cases-list" aria-live="polite" class="field-help"><%= en ? 'Click Refresh to load moderation history.' : 'Bấm Làm mới để xem lịch sử kiểm duyệt.' %></div>
+        </div>
+      </section>
+
+      <section class="panel tab-panel" id="panel-logging" role="tabpanel" aria-labelledby="tab-logging" hidden>
+        <div class="panel-header-toolbar">
+          <div class="panel-header-content">
+            <p class="eyebrow"><%= en ? 'AUDIT TRAIL' : 'Theo dõi mọi biến động' %></p>
+            <h2><%= en ? 'Server Logging' : 'Nhật ký máy chủ (Server Logging)' %></h2>
+            <p class="muted"><%= en ? 'Automatically log deleted/edited messages, joins/leaves, role updates, voice activity, and mod actions.' : 'Tự động ghi lại tin nhắn xóa/sửa, thành viên vào/rời, thay đổi vai trò, phòng thoại và hành động kiểm duyệt.' %></p>
+          </div>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-logging" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+        </div>
+        <div class="panel-guide-box" id="guide-logging" hidden>
+          <div class="guide-box-header">
+            <h4>✦ <%= en ? 'Server Logging Setup Guide' : 'Hướng dẫn cài đặt Nhật ký máy chủ' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-logging" aria-label="<%= t('settings.closeGuide') %>">✕</button>
+          </div>
+          <div class="guide-box-body">
+            <% if (!en) { %>
+            <ol class="guide-step-list">
+              <li><strong>Chọn kênh nhật ký:</strong> Tạo một kênh riêng tư chỉ dành cho Quản trị viên (vd <code>#nhật-ký-server</code>).</li>
+              <li><strong>Chọn sự kiện &amp; Lưu:</strong> Bật/tắt các sự kiện cần theo dõi rồi bấm <strong>Lưu thay đổi</strong>.</li>
+            </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Pick a private log channel:</strong> Create a staff-only channel (e.g. <code>#server-logs</code>) so private audit logs stay hidden from regular members.</li>
+              <li><strong>Toggle events &amp; Save:</strong> Choose which events to record and click <strong>Save changes</strong>.</li>
+            </ol>
+            <% } %>
+          </div>
+        </div>
+        <label class="toggle-row"><span><%= en ? 'Enable server logging' : 'Bật ghi nhật ký máy chủ' %></span><input type="checkbox" name="logging.enabled" class="switch"></label>
+        <label><%= en ? 'Log channel' : 'Kênh gửi nhật ký' %><select name="logging.channelId" data-channel="text"><option value=""><%= en ? 'Select text channel' : 'Chọn kênh văn bản' %></option></select></label>
+        <h3><%= en ? 'Tracked events' : 'Các sự kiện được ghi nhận' %></h3>
+        <div class="log-events-grid">
+          <label class="checkbox-row"><input type="checkbox" name="logging.events.messageDelete"> <%= en ? 'Message deleted' : 'Tin nhắn bị xóa' %></label>
+          <label class="checkbox-row"><input type="checkbox" name="logging.events.messageEdit"> <%= en ? 'Message edited' : 'Tin nhắn bị chỉnh sửa' %></label>
+          <label class="checkbox-row"><input type="checkbox" name="logging.events.memberJoin"> <%= en ? 'Member joined' : 'Thành viên mới tham gia' %></label>
+          <label class="checkbox-row"><input type="checkbox" name="logging.events.memberLeave"> <%= en ? 'Member left' : 'Thành viên rời máy chủ' %></label>
+          <label class="checkbox-row"><input type="checkbox" name="logging.events.memberRoleUpdate"> <%= en ? 'Member roles updated' : 'Thay đổi vai trò thành viên' %></label>
+          <label class="checkbox-row"><input type="checkbox" name="logging.events.voiceActivity"> <%= en ? 'Voice join / leave / move' : 'Vào / rời / chuyển phòng thoại' %></label>
+          <label class="checkbox-row"><input type="checkbox" name="logging.events.moderation"> <%= en ? 'Moderation & AutoMod actions' : 'Hành động kiểm duyệt & AutoMod' %></label>
+        </div>
+        <h3><%= en ? 'Ignored channels' : 'Kênh bỏ qua không ghi log' %></h3>
+        <select multiple name="logging.ignoredChannels" data-channel="all" hidden></select>
+        <div class="choice-list" data-choice-list="logging.ignoredChannels" role="group" aria-label="<%= en ? 'Ignored log channels' : 'Kênh bỏ qua nhật ký' %>"></div>
+      </section>
+
       <section class="panel tab-panel" id="panel-leaderboard" role="tabpanel" aria-labelledby="tab-leaderboard" hidden>
         <div class="section-toolbar">
-          <div><p class="eyebrow">Những người giữ nhịp cộng đồng</p><h2>Bảng xếp hạng</h2></div>
+          <div><p class="eyebrow"><%= en ? 'COMMUNITY LEADERS' : 'Những người giữ nhịp cộng đồng' %></p><h2><%= t('settings.tab.leaderboard') %></h2></div>
           <div class="toolbar-actions">
-            <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-leaderboard" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn sử dụng</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
-            <button type="button" class="button secondary" id="refresh-leaderboard">Làm mới ↻</button>
+            <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-leaderboard" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideUseBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+            <button type="button" class="button secondary" id="refresh-leaderboard"><%= en ? 'Refresh ↻' : 'Làm mới ↻' %></button>
           </div>
         </div>
         <div class="panel-guide-box" id="guide-leaderboard" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn sử dụng Bảng xếp hạng</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-leaderboard" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'Leaderboard Guide' : 'Hướng dẫn sử dụng Bảng xếp hạng' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-leaderboard" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
-              <li><strong>Xem trên Dashboard:</strong> Bạn có thể theo dõi top thành viên tích cực nhất, lọc theo <em>Tổng điểm</em>, <em>Tuần</em>, <em>Tháng</em> hoặc theo từng <em>Mùa giải</em>.</li>
-              <li><strong>Xem trong Discord:</strong> Tất cả mọi người trong máy chủ có thể dùng lệnh <code>/leaderboard</code> hoặc <code>/top</code> để xem bảng vinh danh bất cứ lúc nào.</li>
-              <li><strong>Cập nhật điểm số:</strong> Bấm nút <strong>Làm mới ↻</strong> để tải lại dữ liệu mới nhất nếu vừa có thành viên lên cấp.</li>
+              <li><strong>Xem trên Dashboard:</strong> Lọc theo <em>Tổng điểm</em>, <em>Tuần</em>, <em>Tháng</em> hoặc <em>Mùa cũ</em>.</li>
+              <li><strong>Xem trong Discord:</strong> Dùng lệnh <code>/leaderboard</code> bất cứ lúc nào.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Dashboard view:</strong> Filter rankings by <em>All-time</em>, <em>Weekly</em>, <em>Monthly</em>, or archived seasons.</li>
+              <li><strong>In Discord:</strong> Any member can run <code>/leaderboard</code> anytime.</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <div class="fields-grid leaderboard-filters"><label>Kỳ xếp hạng<select id="leaderboard-period"><option value="all">Tổng</option><option value="week">Tuần</option><option value="month">Tháng</option></select></label>
-          <label id="leaderboard-season-label" hidden>Mùa<select id="leaderboard-season"><option value="">Mùa hiện tại</option></select></label></div>
+        <div class="fields-grid leaderboard-filters"><label><%= en ? 'Ranking period' : 'Kỳ xếp hạng' %><select id="leaderboard-period"><option value="all"><%= en ? 'All-time' : 'Tổng' %></option><option value="week"><%= en ? 'Weekly' : 'Tuần' %></option><option value="month"><%= en ? 'Monthly' : 'Tháng' %></option></select></label>
+          <label id="leaderboard-season-label" hidden><%= en ? 'Season' : 'Mùa' %><select id="leaderboard-season"><option value=""><%= en ? 'Current season' : 'Mùa hiện tại' %></option></select></label></div>
         <div id="leaderboard" aria-live="polite"></div>
-        <nav id="leaderboard-pagination" class="leaderboard-pagination" aria-label="Phân trang bảng xếp hạng" hidden>
+        <nav id="leaderboard-pagination" class="leaderboard-pagination" aria-label="<%= en ? 'Leaderboard pagination' : 'Phân trang bảng xếp hạng' %>" hidden>
           <div class="pagination-heading"><span id="leaderboard-range" class="muted"></span><span id="leaderboard-page" role="status"></span></div>
           <div class="pagination-controls">
-            <button type="button" class="button secondary" id="leaderboard-prev" aria-label="Trang trước">← Trước</button>
+            <button type="button" class="button secondary" id="leaderboard-prev" aria-label="<%= en ? 'Previous page' : 'Trang trước' %>"><%= en ? '← Prev' : '← Trước' %></button>
             <div id="leaderboard-pages" class="pagination-pages"></div>
-            <button type="button" class="button secondary" id="leaderboard-next" aria-label="Trang sau">Sau →</button>
+            <button type="button" class="button secondary" id="leaderboard-next" aria-label="<%= en ? 'Next page' : 'Trang sau' %>"><%= en ? 'Next →' : 'Sau →' %></button>
           </div>
         </nav>
       </section>
+
       <section class="panel tab-panel" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
         <div class="panel-header-toolbar">
           <div class="panel-header-content">
-            <p class="eyebrow">Thiết lập theo cách của bạn</p>
-            <h2>Tùy chọn khác</h2>
-            <p class="muted">Tùy biến các trường hợp ngoại lệ hoặc đặt lại cài đặt về trạng thái ban đầu.</p>
+            <p class="eyebrow"><%= en ? 'FINE-TUNE YOUR SETUP' : 'Thiết lập theo cách của bạn' %></p>
+            <h2><%= t('settings.tab.advanced') %></h2>
+            <p class="muted"><%= en ? 'Exclude specific channels/roles from XP or restore default settings safely.' : 'Tùy biến các trường hợp ngoại lệ hoặc đặt lại cài đặt về trạng thái ban đầu.' %></p>
           </div>
-          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-advanced" aria-expanded="false"><span class="tab-icon">✦</span><span>Hướng dẫn cài đặt</span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
+          <button type="button" class="button secondary guide-toggle-btn" data-guide-target="guide-advanced" aria-expanded="false"><span class="tab-icon">✦</span><span><%= t('settings.guideBtn') %></span><span class="guide-btn-arrow" aria-hidden="true"></span></button>
         </div>
         <div class="panel-guide-box" id="guide-advanced" hidden>
           <div class="guide-box-header">
-            <h4>✦ Hướng dẫn Tùy chọn nâng cao</h4>
-            <button type="button" class="close-guide-btn" data-close-target="guide-advanced" aria-label="Đóng hướng dẫn">✕</button>
+            <h4>✦ <%= en ? 'Advanced Options Guide' : 'Hướng dẫn Tùy chọn nâng cao' %></h4>
+            <button type="button" class="close-guide-btn" data-close-target="guide-advanced" aria-label="<%= t('settings.closeGuide') %>">✕</button>
           </div>
           <div class="guide-box-body">
+            <% if (!en) { %>
             <ol class="guide-step-list">
-              <li><strong>Kênh không tính điểm:</strong> Chọn các kênh bạn muốn loại trừ (ví dụ kênh bot, kênh spam, kênh nhạc). Khi thành viên nhắn tin trong các kênh này sẽ không được cộng điểm XP.</li>
-              <li><strong>Vai trò không tính điểm:</strong> Chọn các vai trò bạn muốn bỏ qua (ví dụ Bot, Khách, Tài khoản phụ). Thành viên mang vai trò này sẽ không nhận điểm kinh nghiệm.</li>
-              <li><strong>Khôi phục cài đặt ban đầu:</strong> Nút <em>Đặt lại cài đặt</em> sẽ đưa toàn bộ thiết lập về giá trị mặc định của hệ thống. Thao tác này an toàn, không xóa điểm XP hay cấp độ đã có của thành viên.</li>
+              <li><strong>Kênh / Vai trò không tính điểm:</strong> Đánh dấu kênh spam, kênh bot hoặc vai trò bạn muốn bỏ qua khi cộng XP.</li>
+              <li><strong>Đặt lại cài đặt:</strong> An toàn tuyệt đối — không xóa điểm XP hay vai trò đã trao.</li>
             </ol>
+            <% } else { %>
+            <ol class="guide-step-list">
+              <li><strong>Excluded channels &amp; roles:</strong> Messages in excluded channels or from excluded roles will not award XP.</li>
+              <li><strong>Reset settings:</strong> Safe action — member XP, levels, and already-granted roles are preserved.</li>
+            </ol>
+            <% } %>
           </div>
         </div>
-        <h3>Kênh không tính điểm</h3><p class="field-help">Đánh dấu các kênh bạn muốn bỏ qua, chẳng hạn kênh dùng lệnh bot.</p><select multiple name="excludedChannels" data-channel="all" hidden></select><div class="choice-list" data-choice-list="excludedChannels" role="group" aria-label="Kênh không tính điểm"></div><h3>Vai trò không tính điểm</h3><p class="field-help">Thành viên có một trong những vai trò được chọn sẽ không nhận điểm.</p><select multiple name="excludedRoles" hidden></select><div class="choice-list" data-choice-list="excludedRoles" role="group" aria-label="Vai trò không tính điểm"></div>
-        <div class="danger-zone"><h3>Khôi phục cài đặt ban đầu</h3><p>Các cài đặt sẽ trở về mặc định. Điểm, cấp độ và vai trò đã trao cho thành viên vẫn được giữ.</p><button type="button" id="reset-settings" class="button danger">Đặt lại cài đặt</button></div>
+        <h3><%= en ? 'XP-excluded channels' : 'Kênh không tính điểm' %></h3><p class="field-help"><%= en ? 'Check channels to ignore for XP, such as bot command channels.' : 'Đánh dấu các kênh bạn muốn bỏ qua, chẳng hạn kênh dùng lệnh bot.' %></p><select multiple name="excludedChannels" data-channel="all" hidden></select><div class="choice-list" data-choice-list="excludedChannels" role="group" aria-label="<%= en ? 'XP-excluded channels' : 'Kênh không tính điểm' %>"></div><h3><%= en ? 'XP-excluded roles' : 'Vai trò không tính điểm' %></h3><p class="field-help"><%= en ? 'Members with any selected role will not earn XP.' : 'Thành viên có một trong những vai trò được chọn sẽ không nhận điểm.' %></p><select multiple name="excludedRoles" hidden></select><div class="choice-list" data-choice-list="excludedRoles" role="group" aria-label="<%= en ? 'XP-excluded roles' : 'Vai trò không tính điểm' %>"></div>
+        <div class="danger-zone"><h3><%= en ? 'Restore default settings' : 'Khôi phục cài đặt ban đầu' %></h3><p><%= en ? 'Settings return to default values. Member XP, levels, and already-assigned roles remain intact.' : 'Các cài đặt sẽ trở về mặc định. Điểm, cấp độ và vai trò đã trao cho thành viên vẫn được giữ.' %></p><button type="button" id="reset-settings" class="button danger"><%= en ? 'Reset settings' : 'Đặt lại cài đặt' %></button></div>
       </section>
-      <div class="save-bar" id="settings-save-bar" role="region" aria-label="Thay đổi chưa lưu" hidden>
-        <span id="save-status" role="status">Có thay đổi chưa lưu.</span>
-        <div class="save-bar-actions"><button class="button secondary" id="discard-settings" type="button">Hoàn tác</button><button class="button primary" id="save-settings" type="submit">Lưu thay đổi <span aria-hidden="true">→</span></button></div>
+      <div class="save-bar" id="settings-save-bar" role="region" aria-label="<%= t('settings.unsavedAria') %>" hidden>
+        <span id="save-status" role="status"><%= t('settings.unsavedText') %></span>
+        <div class="save-bar-actions"><button class="button secondary" id="discard-settings" type="button"><%= t('settings.discard') %></button><button class="button primary" id="save-settings" type="submit"><%= t('settings.save') %> <span aria-hidden="true">→</span></button></div>
       </div>
     </form>
   </div>

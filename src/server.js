@@ -13,6 +13,7 @@ import { createDiscordApi } from './dashboard/discordApi.js';
 import { publicRoutes } from './dashboard/routes/index.js';
 import { serverRoutes } from './dashboard/routes/servers.js';
 import { settingsRoutes } from './dashboard/routes/settings.js';
+import { i18nMiddleware } from './dashboard/i18n.js';
 import { interactionHttpRoutes } from './services/interactionHttp.js';
 
 export function createWebApp({ client, settings = config, store, api = createDiscordApi(), authLogger } = {}) {
@@ -54,6 +55,7 @@ export function createWebApp({ client, settings = config, store, api = createDis
     Object.assign(res.locals, { user: null, csrf: '', dashboardEnabled: enabled, inviteUrl: '#' });
     next();
   });
+  app.use(i18nMiddleware);
   if (enabled) {
     const sessionStore = store || createSessionStore(settings);
     app.locals.sessionStore = sessionStore;
@@ -71,7 +73,10 @@ export function createWebApp({ client, settings = config, store, api = createDis
   app.use((req, res, next) => {
     if (req.path.startsWith('/api/') || req.path.startsWith('/servers')) res.set('Cache-Control', 'no-store');
     const permissions = PermissionFlagsBits.ViewChannel | PermissionFlagsBits.SendMessages |
-      PermissionFlagsBits.EmbedLinks | PermissionFlagsBits.AttachFiles | PermissionFlagsBits.ManageRoles;
+      PermissionFlagsBits.EmbedLinks | PermissionFlagsBits.AttachFiles | PermissionFlagsBits.ManageRoles |
+      PermissionFlagsBits.ReadMessageHistory | PermissionFlagsBits.AddReactions |
+      PermissionFlagsBits.ManageMessages | PermissionFlagsBits.ModerateMembers |
+      PermissionFlagsBits.KickMembers | PermissionFlagsBits.BanMembers | PermissionFlagsBits.ManageChannels;
     res.locals.user = req.user && req.user.expiresAt > Date.now() ? req.user : null;
     res.locals.csrf = res.locals.user ? csrfToken(req) : '';
     res.locals.dashboardEnabled = enabled;

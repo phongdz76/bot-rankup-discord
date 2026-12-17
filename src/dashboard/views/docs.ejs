@@ -1,26 +1,28 @@
 <%- include('partials/header') %>
+<% const en = lang === 'en'; %>
 <main id="main" class="container page-content guide-page">
-  <p class="eyebrow">Cẩm nang người dùng</p>
-  <h1>Hành trình trải nghiệm cùng Hutao-Chan</h1>
-  <p class="lead">Chào mừng bạn! Hãy cùng biến máy chủ Discord thành một cộng đồng ấm áp, nơi mỗi tin nhắn và giờ phút trò chuyện đều được ghi dấu xứng đáng.</p>
+  <p class="eyebrow"><%= en ? 'User handbook' : 'Cẩm nang người dùng' %></p>
+  <h1><%= en ? 'Getting started with Hutao-Chan' : 'Hành trình trải nghiệm cùng Hutao-Chan' %></h1>
+  <p class="lead"><%= en ? 'Welcome! Turn your Discord server into a lively community with leveling, reaction roles, welcome cards, moderation, and logging — all configured cleanly on the web.' : 'Chào mừng bạn! Hãy cùng biến máy chủ Discord thành một cộng đồng ấm áp, nơi mỗi tin nhắn và giờ phút trò chuyện đều được ghi dấu xứng đáng.' %></p>
 
   <div class="actions guide-actions">
-    <a class="button primary" href="<%= inviteUrl %>">Mời bot vào máy chủ ↗</a>
-    <a class="button secondary" href="/servers">Quản lý máy chủ →</a>
+    <a class="button primary" href="<%= inviteUrl %>"><%= en ? 'Invite bot to server ↗' : 'Mời bot vào máy chủ ↗' %></a>
+    <a class="button secondary" href="/servers"><%= en ? 'Manage servers →' : 'Quản lý máy chủ →' %></a>
   </div>
 
   <div class="docs-layout">
-    <aside class="sidebar docs-nav" aria-label="Mục lục hướng dẫn">
-      <div class="sidebar-header"><span class="sidebar-title">MỤC LỤC HƯỚNG DẪN</span></div>
-      <a href="#bat-dau"><span class="tab-icon">✦</span><span>Thêm bot vào máy chủ</span></a>
-      <a href="#chao-don"><span class="tab-icon">✿</span><span>Chào đón &amp; Tạm biệt</span></a>
-      <a href="#level"><span class="tab-icon">✧</span><span>Cấp độ và phần thưởng</span></a>
-      <a href="#lenh"><span class="tab-icon">⌘</span><span>Các lệnh hay dùng</span></a>
-      <a href="#faq"><span class="tab-icon">◇</span><span>Câu hỏi thường gặp</span></a>
-      <a href="#meo-hay"><span class="tab-icon">↗</span><span>Cài đặt thường dùng</span></a>
+    <aside class="sidebar docs-nav" aria-label="<%= en ? 'Guide table of contents' : 'Mục lục hướng dẫn' %>">
+      <div class="sidebar-header"><span class="sidebar-title"><%= en ? 'GUIDE CONTENTS' : 'MỤC LỤC HƯỚNG DẪN' %></span></div>
+      <a href="#bat-dau"><span class="tab-icon">✦</span><span><%= en ? 'Add bot to server' : 'Thêm bot vào máy chủ' %></span></a>
+      <a href="#chao-don"><span class="tab-icon">✿</span><span><%= en ? 'Welcome & Goodbye' : 'Chào đón & Tạm biệt' %></span></a>
+      <a href="#level"><span class="tab-icon">✧</span><span><%= en ? 'Levels & Rewards' : 'Cấp độ và phần thưởng' %></span></a>
+      <a href="#lenh"><span class="tab-icon">⌘</span><span><%= en ? 'Useful commands' : 'Các lệnh hay dùng' %></span></a>
+      <a href="#faq"><span class="tab-icon">◇</span><span><%= en ? 'FAQ' : 'Câu hỏi thường gặp' %></span></a>
+      <a href="#meo-hay"><span class="tab-icon">↗</span><span><%= en ? 'Common setups' : 'Cài đặt thường dùng' %></span></a>
     </aside>
 
     <div class="docs-body">
+      <% if (!en) { %>
       <!-- 01. Bắt đầu nhanh -->
       <section id="bat-dau" class="guide-section">
         <h2>Thêm bot vào máy chủ</h2>
@@ -43,14 +45,14 @@
           <summary>Không tìm thấy máy chủ của bạn trong danh sách?</summary>
           <p>Bạn cần có quyền <strong>Quản lý máy chủ</strong> hoặc quyền <strong>Quản trị viên</strong> trên Discord. Nếu bạn là thành viên, hãy nhờ chủ máy chủ cấp quyền hoặc hỗ trợ cài đặt giúp.</p>
         </details>
-        <p>Ngay khi bot vừa tham gia, các thành viên đã có thể bắt đầu nhắn tin và đàm thoại để tích lũy điểm kinh nghiệm. Bạn có thể bật lời chào mừng và tạo các mốc vai trò thưởng bất cứ lúc nào.</p>
+        <p>Ngay khi bot vừa tham gia, các thành viên đã có thể bắt đầu nhắn tin và đàm thoại để tích lũy điểm kinh nghiệm. Bạn có thể bật lời chào mừng, Reaction Roles, AutoMod và tạo các mốc vai trò thưởng bất cứ lúc nào.</p>
       </section>
 
       <!-- 02. Chào đón & Tạm biệt -->
       <section id="chao-don" class="guide-section">
         <h2>Chào đón &amp; Tạm biệt</h2>
-        <p>Ấn tượng ban đầu luôn để lại cảm xúc khó quên! Hutao-Chan giúp bạn gửi lời chào thân tình đến từng người bạn mới, cũng như lời tạm biệt lưu luyến khi ai đó rời đi.</p>
-        
+        <p>Ấn tượng ban đầu luôn để lại cảm xúc khó quên! Hutao-Chan giúp bạn gửi lời chào thân tình đến từng người bạn mới, tự động cấp Join Roles cũng như gửi lời tạm biệt lưu luyến khi ai đó rời đi.</p>
+
         <h3>Các bước thiết lập lời chào:</h3>
         <ol class="steps">
           <li>Trong trang quản lý máy chủ, chọn mục <strong>Chào đón &amp; Tạm biệt</strong>.</li>
@@ -63,8 +65,8 @@
               <li><code>{memberCount}</code>: Thứ tự thành viên hiện tại (ví dụ: thành viên thứ 200).</li>
             </ul>
           </li>
-          <li>Xem trước tin nhắn mẫu bên dưới. Tích chọn <strong>Gửi trong khung nổi bật</strong> nếu muốn tin nhắn có khung màu đỏ bỉ ngạn sang trọng.</li>
-          <li>Bấm <strong>Lưu thay đổi</strong>. Bot sẽ tự động gửi lời chào mỗi khi có người mới tham gia.</li>
+          <li>Xem trước tin nhắn mẫu bên dưới. Tích chọn <strong>Gửi trong khung nổi bật</strong> nếu muốn tin nhắn có khung màu tùy chỉnh và ảnh banner.</li>
+          <li>Bấm <strong>Lưu thay đổi</strong> và dùng nút <strong>Gửi thử</strong> để kiểm tra trực tiếp trên Discord.</li>
         </ol>
 
         <div class="message-example" aria-label="Ví dụ tin nhắn trên Discord">
@@ -75,7 +77,7 @@
           </div>
         </div>
 
-        <p>Muốn gửi lời tạm biệt khi có người rời đi? Bạn chỉ cần làm tương tự ở phần <strong>Tạm biệt thành viên rời máy chủ</strong> và có thể chọn một kênh riêng cho lời tạm biệt.</p>
+        <p>Muốn gửi lời tạm biệt khi có người rời đi? Bạn chỉ cần làm tương tự ở phần <strong>Tạm biệt thành viên rời máy chủ</strong> và có thể chọn thêm các <strong>Join Roles</strong> tự cấp ngay khi vào server.</p>
       </section>
 
       <!-- 03. Cấp độ và phần thưởng -->
@@ -151,7 +153,14 @@
             <span class="command-name">/games</span>
             <div>
               <h3>Chọn game yêu thích</h3>
-              <p>Mở menu tự phục vụ để chọn các tựa game bạn đang chơi (Genshin, Honkai, LoL, Valorant...), giúp bạn bè dễ dàng tìm thấy đồng đội. Quản trị viên có thể thiết lập danh sách game trên web và đăng bảng chọn cố định vào kênh chung.</p>
+              <p>Mở menu tự phục vụ để chọn các tựa game bạn đang chơi (Genshin, Honkai, LoL, Valorant...), giúp bạn bè dễ dàng tìm thấy đồng đội. Ngoài ra bạn còn có thể tạo bảng <strong>Reaction Roles</strong> thả emoji ngay trên web.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/mod</span>
+            <div>
+              <h3>Kiểm duyệt máy chủ</h3>
+              <p>Bộ công cụ quản trị: <code>warn</code>, <code>warnings</code>, <code>clearwarns</code>, <code>timeout</code>, <code>kick</code>, <code>ban</code>, <code>purge</code>, <code>lock</code>, <code>unlock</code> và <code>cases</code>.</p>
             </div>
           </article>
           <article>
@@ -204,14 +213,214 @@
         <h3>Bỏ qua kênh không cần tính điểm</h3>
         <p>Vào mục <strong>Tùy chọn khác</strong> trên trang quản lý, đánh dấu các kênh spam, kênh nhạc hoặc các vai trò không tính điểm, rồi bấm <strong>Lưu thay đổi</strong>.</p>
 
-        <h3>Bắt đầu với ít phần thưởng</h3>
-        <p>Bạn có thể thử trước với các mốc cấp 5, 10 và 20 với tên vai trò gần gũi với cộng đồng của bạn. Bạn luôn có thể bổ sung các mốc mới bất cứ lúc nào.</p>
+        <h3>Bắt đầu với Reaction Roles &amp; Nhật ký máy chủ</h3>
+        <p>Dùng tab <strong>Reaction Roles</strong> để tạo bảng thả emoji chọn vai trò game, tab <strong>Tin nhắn &amp; Embed</strong> để đăng thông báo đẹp và chọn kênh quản trị riêng cho <strong>Nhật ký máy chủ</strong>.</p>
 
         <div class="actions">
           <a class="button primary" href="/servers">Mở máy chủ của tôi →</a>
           <a class="button secondary" href="#bat-dau">Xem lại cách bắt đầu ↑</a>
         </div>
       </section>
+      <% } else { %>
+      <!-- 01. Quick start -->
+      <section id="bat-dau" class="guide-section">
+        <h2>Add bot to server</h2>
+        <p>Hutao-Chan is designed so you and your community can start right away without any complicated technical steps.</p>
+        <ul class="setup-steps">
+          <li>
+            <h3>1. Invite the bot to your server</h3>
+            <p>Click <strong>Invite bot to server</strong> at the top, choose your Discord server, and approve the requested permissions. The bot will join immediately.</p>
+          </li>
+          <li>
+            <h3>2. Log in with Discord</h3>
+            <p>Click <strong>Login with Discord</strong> in the top bar and click <strong>Authorize</strong>. Use the account that manages your server so it appears automatically.</p>
+          </li>
+          <li>
+            <h3>3. Pick your server and configure</h3>
+            <p>Open <strong>My Servers</strong> and click <strong>Manage server</strong>. Enable the modules you want, customize them, and click <strong>Save changes</strong>.</p>
+          </li>
+        </ul>
+        <details class="inline-help">
+          <summary>Can't find your server in the list?</summary>
+          <p>You need the <strong>Manage Server</strong> or <strong>Administrator</strong> permission in Discord. Ask the server owner to grant you access if needed.</p>
+        </details>
+        <p>As soon as the bot joins, members can start chatting and joining voice channels to earn XP. You can enable Welcome messages, Reaction Roles, AutoMod, and Server Logging anytime.</p>
+      </section>
+
+      <!-- 02. Welcome & Goodbye -->
+      <section id="chao-don" class="guide-section">
+        <h2>Welcome &amp; Goodbye</h2>
+        <p>First impressions matter! Hutao-Chan greets every new member warmly, assigns automatic Join Roles, and sends customizable farewell messages.</p>
+
+        <h3>How to set up greetings:</h3>
+        <ol class="steps">
+          <li>Open your server dashboard and select <strong>Welcome &amp; Goodbye</strong>.</li>
+          <li>Turn on <strong>Welcome new members</strong> and pick a text channel (e.g. <strong>#welcome</strong>).</li>
+          <li>Write your message using smart placeholders:
+            <ul>
+              <li><code>{user}</code>: Mentions the new member so they get notified.</li>
+              <li><code>{username}</code>: Plain display name without pinging.</li>
+              <li><code>{server}</code>: Your Discord server name.</li>
+              <li><code>{memberCount}</code>: Current member count (e.g. #150).</li>
+            </ul>
+          </li>
+          <li>Check the live preview below. Enable <strong>Send as Embed card</strong> for custom title, color, and banner image.</li>
+          <li>Click <strong>Save changes</strong>, then click <strong>Send test</strong> to verify directly in Discord.</li>
+        </ol>
+
+        <div class="message-example" aria-label="Example Discord message">
+          <img src="/assets/favicon.svg" alt="" width="40" height="40">
+          <div>
+            <div class="message-author"><strong>Hutao-Chan</strong><span>App</span><small>Sample greeting</small></div>
+            <p>Welcome <strong>@Alex</strong> to <strong>Wangsheng Tea House</strong>! You are member <strong>#150</strong>. Hop into chat and say hi~</p>
+          </div>
+        </div>
+
+        <p>You can configure <strong>Goodbye messages</strong> the same way and pick automatic <strong>Join Roles</strong> at the bottom of the panel.</p>
+      </section>
+
+      <!-- 03. Levels & Rewards -->
+      <section id="level" class="guide-section">
+        <h2>Levels &amp; Rewards</h2>
+        <p>Experience points (<strong>XP</strong>) reward active members as they chat and hang out in voice channels, automatically unlocking rank roles.</p>
+
+        <dl class="xp-rules">
+          <div>
+            <dt>Text chat</dt>
+            <dd>
+              <strong>10–15 XP per message</strong>
+              <span>Default 30-second cooldown between XP awards to keep chat natural and prevent spam.</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Voice channels</dt>
+            <dd>
+              <strong>2 XP per minute</strong>
+              <span>Requires at least two eligible unmuted, undeafened members in a non-AFK voice channel.</span>
+            </dd>
+          </div>
+        </dl>
+
+        <p>Every server has completely separate XP, levels, and leaderboards.</p>
+
+        <h3>Assign roles when members reach a level:</h3>
+        <ol class="steps">
+          <li>Create your reward roles in Discord first (e.g. <code>Active Member</code>, <code>Veteran</code>).</li>
+          <li>Open <strong>Role Rewards</strong> on the dashboard and click <strong>+ Add reward</strong>.</li>
+          <li>Enter the target level and choose the role from the list.</li>
+          <li>Click <strong>Save changes</strong>. Roles update automatically when members earn XP.</li>
+        </ol>
+
+        <h3>Choose reward mode:</h3>
+        <p><strong>Keep all earned roles (Unlimited Mode):</strong> Members stack every milestone role they unlock.</p>
+        <p><strong>Keep highest role only (Role Mapping Mode):</strong> Replaces older rank roles with the newest milestone role to keep member role lists tidy.</p>
+
+        <details class="inline-help">
+          <summary>Members aren't receiving their roles?</summary>
+          <p>Go to Discord <strong>Server Settings → Roles</strong>, drag the <strong>Hutao-Chan</strong> role <strong>above</strong> the reward roles, and ensure the bot has <strong>Manage Roles</strong> permission.</p>
+        </details>
+      </section>
+
+      <!-- 04. Useful commands -->
+      <section id="lenh" class="guide-section">
+        <h2>Useful commands</h2>
+        <p>Type <strong>/</strong> in any server channel, pick Hutao-Chan, and select the command you need.</p>
+
+        <div class="command-guide">
+          <article>
+            <span class="command-name">/rank</span>
+            <div>
+              <h3>Check your level</h3>
+              <p>Displays level, XP progress bar, and server rank. Optionally select another <strong>user</strong> to view their rank.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/profile</span>
+            <div>
+              <h3>Profile &amp; Achievement badges</h3>
+              <p>Opens your badge showcase (Newcomer, Chatter, Night Owl, Voice Regular, Weekly/Monthly Champion) kept permanently per server.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/leaderboard</span>
+            <div>
+              <h3>View server rankings</h3>
+              <p>Shows the Top 10 leaderboard. Pick <strong>period:week</strong> or <strong>period:month</strong> to track seasonal races.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/games</span>
+            <div>
+              <h3>Self-assign game roles</h3>
+              <p>Opens a quick menu to pick your game roles. Admins can also publish emoji <strong>Reaction Roles</strong> panels from the dashboard.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/mod</span>
+            <div>
+              <h3>Server moderation</h3>
+              <p>Staff commands: <code>warn</code>, <code>warnings</code>, <code>clearwarns</code>, <code>timeout</code>, <code>kick</code>, <code>ban</code>, <code>purge</code>, <code>lock</code>, <code>unlock</code>, and <code>cases</code>.</p>
+            </div>
+          </article>
+          <article>
+            <span class="command-name">/help</span>
+            <div>
+              <h3>Quick help</h3>
+              <p>Shows a friendly overview of commands, current server XP rates, and dashboard links.</p>
+            </div>
+          </article>
+        </div>
+
+        <p>Server managers can also use <strong>/setup</strong> for quick adjustments inside Discord or configure every module visually on the Web Dashboard.</p>
+      </section>
+
+      <!-- 05. FAQ -->
+      <section id="faq" class="guide-section">
+        <h2>Frequently asked questions</h2>
+        <details>
+          <summary>I clicked login but couldn't get in — what should I do?</summary>
+          <p>Close older login tabs, return to the home page, and click <strong>Login with Discord</strong> again. Make sure cookies are allowed and click <strong>Authorize</strong>.</p>
+        </details>
+        <details>
+          <summary>Why isn't the bot sending welcome messages?</summary>
+          <p>Verify that Welcome is toggled on, a channel is selected, and you clicked <strong>Save changes</strong>. Ensure Hutao-Chan has <strong>View Channel</strong>, <strong>Send Messages</strong>, and <strong>Embed Links</strong> permissions there.</p>
+        </details>
+        <details>
+          <summary>Does spamming messages give more XP?</summary>
+          <p>No. By default, there is a <strong>30-second</strong> cooldown per member, and excluded channels or roles do not grant XP.</p>
+        </details>
+        <details>
+          <summary>Why didn't I get Voice XP?</summary>
+          <p>Voice XP requires at least two eligible members who are neither muted, deafened, nor in the AFK channel, after each full active minute.</p>
+        </details>
+        <details>
+          <summary>Will levels be lost if the bot restarts?</summary>
+          <p>Never. All levels, XP, achievements, and settings are stored safely in the cloud database.</p>
+        </details>
+        <details>
+          <summary>Does resetting settings erase member XP?</summary>
+          <p>No. Resetting only restores default configuration values while preserving all member XP, levels, and already-granted roles.</p>
+        </details>
+      </section>
+
+      <!-- 06. Common setups -->
+      <section id="meo-hay" class="guide-section">
+        <h2>Common setups</h2>
+        <h3>Use a dedicated level-up channel</h3>
+        <p>Create a channel like <strong>#rank-up</strong> and select it in <strong>Announcement Channels</strong> so level-up notifications never interrupt main chat.</p>
+
+        <h3>Exclude bot or spam channels</h3>
+        <p>Open <strong>Advanced</strong>, select bot-command or spam channels and excluded roles, then click <strong>Save changes</strong>.</p>
+
+        <h3>Enable Reaction Roles &amp; Server Logging</h3>
+        <p>Use <strong>Reaction Roles</strong> for emoji role panels, <strong>Messages &amp; Embeds</strong> for clean announcements, and point <strong>Server Logging</strong> to a private staff channel.</p>
+
+        <div class="actions">
+          <a class="button primary" href="/servers">Open my servers →</a>
+          <a class="button secondary" href="#bat-dau">Back to getting started ↑</a>
+        </div>
+      </section>
+      <% } %>
     </div>
   </div>
 </main>
