@@ -80,9 +80,7 @@ export function buildReactionRoleEmbed(panel, roleCounts = null) {
       inline: false,
     });
   }
-  if (showCounts) {
-    embed.setFooter({ text: `Số lượng thành viên tự động cập nhật • ${config.theme.footerText}` });
-  }
+  embed.setFooter({ text: config.theme.footerText });
   return embed;
 }
 

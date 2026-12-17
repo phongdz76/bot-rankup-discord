@@ -148,7 +148,7 @@ async function run() {
           color: '#b31e1e',
           imageUrl: '',
           thumbnailUrl: '',
-          footerText: 'phong love hutao chan',
+          footerText: 'PHONG LOVE HUTAO CHAN',
           fields: [
             { name: '✦ Xem cấp độ & Hồ sơ', value: 'Dùng `/rank` để xem cấp độ hiện tại, `/profile` để xem huy hiệu thành tựu và `/leaderboard` để xem bảng xếp hạng.', inline: false },
             { name: '◈ Nhận Role Game', value: 'Vào kênh <#1338195159074083067> thả biểu cảm để nhận/gỡ vai trò game hoặc dùng lệnh `/games`.', inline: false },

@@ -24,7 +24,7 @@ export const config = {
   roles: Object.fromEntries([0, 5, 15, 30].map(level => [
     `lvl${level}`, snowflake(process.env[`ROLE_LVL${level}_ID`]),
   ])),
-  theme: { color: '#b31e1e', footerText: 'phong love hutao chan' },
+  theme: { color: '#b31e1e', footerText: 'PHONG LOVE HUTAO CHAN' },
 };
 
 export function getDashboardConfigurationIssues(settings = config) {

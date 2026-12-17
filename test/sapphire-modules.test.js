@@ -478,7 +478,7 @@ test('/help shows simple overview, supports topic guides, and uses phong love hu
   };
 
   const overview = await runHelp(null);
-  assert.equal(overview.footer.text, 'phong love hutao chan');
+  assert.equal(overview.footer.text, 'PHONG LOVE HUTAO CHAN');
   assert.match(overview.description, /Cách dùng `\/help` cực đơn giản/);
   assert.match(overview.description, /\*\*\/rank\*\*/);
   assert.match(overview.description, /\*\*\/mod\*\*/);
@@ -490,7 +490,7 @@ test('/help shows simple overview, supports topic guides, and uses phong love hu
     ['mod', /Các lệnh `\/mod` thường dùng/],
   ]) {
     const detail = await runHelp(muc);
-    assert.equal(detail.footer.text, 'phong love hutao chan');
+    assert.equal(detail.footer.text, 'PHONG LOVE HUTAO CHAN');
     assert.match(detail.description, expected);
   }
 });
