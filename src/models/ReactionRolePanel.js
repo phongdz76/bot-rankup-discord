@@ -17,6 +17,7 @@ const reactionRolePanelSchema = new mongoose.Schema({
   fieldTitle: { type: String, default: 'React để nhận vai trò, bỏ react để gỡ vai trò', maxlength: 256 },
   color: { type: String, default: '#0099ff', maxlength: 7 },
   mode: { type: String, enum: ['multiple', 'single'], default: 'multiple' },
+  showCounts: { type: Boolean, default: true },
   items: { type: [reactionRoleItemSchema], default: [] },
 }, { timestamps: true });
 

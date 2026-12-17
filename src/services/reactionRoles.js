@@ -1,4 +1,5 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
+import { config } from '../config/index.js';
 import { ReactionRolePanel } from '../models/ReactionRolePanel.js';
 import { SettingsError, textChannelTypes } from './guildConfig.js';
 import { isSafeGameRole } from './gameRoles.js';
@@ -6,6 +7,7 @@ import { isSafeGameRole } from './gameRoles.js';
 const idPattern = /^\d{17,20}$/;
 const hexColorPattern = /^#[0-9a-f]{6}$/i;
 const customEmojiRegex = /^<(a?):([a-zA-Z0-9_]{1,32}):(\d{17,20})>$/;
+const pendingRefreshes = new Map();
 
 const assert = (cond, msg, status = 400) => { if (!cond) throw new SettingsError(msg, status); };
 
@@ -40,10 +42,32 @@ export function parseEmojiInput(raw, guildEmojis = null) {
   };
 }
 
-export function buildReactionRoleEmbed(panel) {
+export async function computeRoleMemberCounts(guild, roleIds) {
+  const counts = new Map(roleIds.map(id => [id, 0]));
+  if (!guild?.members || !roleIds.length) return counts;
+  const cache = guild.members.cache;
+  if (typeof guild.members.fetch === 'function' && (!cache || cache.size < (guild.memberCount || 0))) {
+    await guild.members.fetch().catch(() => null);
+  }
+  const members = guild.members.cache?.values?.();
+  if (!members) return counts;
+  for (const member of members) {
+    if (member.user?.bot) continue;
+    for (const roleId of roleIds) {
+      if (member.roles?.cache?.has(roleId)) {
+        counts.set(roleId, (counts.get(roleId) || 0) + 1);
+      }
+    }
+  }
+  return counts;
+}
+
+export function buildReactionRoleEmbed(panel, roleCounts = null) {
+  const showCounts = panel.showCounts !== false && roleCounts instanceof Map;
   const lines = (panel.items || []).map(item => {
     const suffix = item.label ? ` (${item.label})` : '';
-    return `> ${item.emoji} \`-\` <@&${item.roleId}>${suffix}`;
+    const countPart = showCounts ? ` · **${(roleCounts.get(item.roleId) || 0).toLocaleString('vi-VN')}** thành viên` : '';
+    return `> ${item.emoji} \`-\` <@&${item.roleId}>${suffix}${countPart}`;
   });
   const embed = new EmbedBuilder()
     .setColor(hexColorPattern.test(panel.color || '') ? panel.color : '#0099ff')
@@ -55,6 +79,9 @@ export function buildReactionRoleEmbed(panel) {
       value: lines.join('\n').slice(0, 1024),
       inline: false,
     });
+  }
+  if (showCounts) {
+    embed.setFooter({ text: `Số lượng thành viên tự động cập nhật • ${config.theme.footerText}` });
   }
   return embed;
 }
@@ -77,6 +104,7 @@ export function validateReactionRoleInput(input, guildEmojis = null) {
   assert(hexColorPattern.test(color), 'Mã màu phải theo định dạng #RRGGBB.');
   const mode = input.mode || 'multiple';
   assert(['multiple', 'single'].includes(mode), 'Chế độ chọn không hợp lệ.');
+  const showCounts = input.showCounts !== false;
   const channelId = input.channelId ? String(input.channelId).trim() : null;
   assert(channelId === null || idPattern.test(channelId), 'Kênh đăng bảng không hợp lệ.');
   const messageId = input.messageId ? String(input.messageId).trim() : null;
@@ -102,7 +130,7 @@ export function validateReactionRoleInput(input, guildEmojis = null) {
     };
   });
 
-  return { name, title, description, fieldTitle, color, mode, channelId, messageId, items };
+  return { name, title, description, fieldTitle, color, mode, showCounts, channelId, messageId, items };
 }
 
 export async function saveReactionRolePanel(guild, input, panelId = null) {
@@ -150,7 +178,7 @@ export async function publishReactionRolePanel(guild, panelId, channelId, { edit
   const targetChannelId = channelId || panel.channelId;
   assert(targetChannelId && idPattern.test(targetChannelId), 'Hãy chọn kênh để đăng bảng Reaction Roles.');
 
-  await Promise.all([guild.channels.fetch(), guild.roles.fetch()]);
+  await Promise.all([guild.channels.fetch(), guild.roles.fetch(), guild.emojis?.fetch?.().catch(() => null)]);
   const me = await guild.members.fetchMe();
   const channel = guild.channels.cache.get(targetChannelId);
   assert(channel && textChannelTypes.includes(channel.type), 'Hãy chọn kênh văn bản thuộc máy chủ này.');
@@ -160,7 +188,10 @@ export async function publishReactionRolePanel(guild, panelId, channelId, { edit
     `Bot thiếu quyền Xem kênh, Gửi tin nhắn, Nhúng liên kết, Thêm biểu cảm (Add Reactions) hoặc Đọc lịch sử tin nhắn trong #${channel.name}.`,
   );
 
-  const payload = { embeds: [buildReactionRoleEmbed(panel)], allowedMentions: { parse: [] } };
+  const roleCounts = panel.showCounts !== false
+    ? await computeRoleMemberCounts(guild, panel.items.map(i => i.roleId))
+    : null;
+  const payload = { embeds: [buildReactionRoleEmbed(panel, roleCounts)], allowedMentions: { parse: [] } };
   let sentMessage = null;
   if (editExisting && panel.messageId && panel.channelId === targetChannelId && channel.messages?.fetch) {
     const existing = await channel.messages.fetch(panel.messageId).catch(() => null);
@@ -228,5 +259,41 @@ export async function handleReactionRoleChange(reaction, user, added) {
   } else if (member.roles.cache.has(role.id)) {
     await member.roles.remove(role.id, `Hutao-Chan Reaction Role removed (${panel.name})`).catch(() => null);
   }
+  if (panel.showCounts !== false) {
+    await refreshReactionRolePanelMessage(guild, panel).catch(() => null);
+  }
   return true;
+}
+
+export async function refreshReactionRolePanelMessage(guild, panel) {
+  if (!guild || !panel?.channelId || !panel?.messageId || panel.showCounts === false) return false;
+  const channel = guild.channels.cache.get(panel.channelId) || await guild.channels.fetch(panel.channelId).catch(() => null);
+  if (!channel?.messages?.fetch) return false;
+  const existing = await channel.messages.fetch(panel.messageId).catch(() => null);
+  if (!existing || existing.author?.id !== guild.client.user?.id) return false;
+  const roleCounts = await computeRoleMemberCounts(guild, (panel.items || []).map(i => i.roleId));
+  await existing.edit({ embeds: [buildReactionRoleEmbed(panel, roleCounts)], allowedMentions: { parse: [] } });
+  return true;
+}
+
+export function scheduleReactionRoleCountRefresh(guild, changedRoleIds = []) {
+  if (!guild?.id || !changedRoleIds.length) return;
+  const key = guild.id;
+  if (pendingRefreshes.has(key)) clearTimeout(pendingRefreshes.get(key));
+  const timer = setTimeout(async () => {
+    pendingRefreshes.delete(key);
+    try {
+      const panels = await ReactionRolePanel.find({
+        guildId: guild.id,
+        showCounts: { $ne: false },
+        messageId: { $ne: null },
+        'items.roleId': { $in: changedRoleIds },
+      }).lean();
+      for (const panel of panels) {
+        await refreshReactionRolePanelMessage(guild, panel).catch(() => null);
+      }
+    } catch { /* bỏ qua lỗi mạng tạm thời */ }
+  }, 2500);
+  timer.unref?.();
+  pendingRefreshes.set(key, timer);
 }

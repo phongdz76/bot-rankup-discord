@@ -316,6 +316,7 @@ git<%- include('partials/header') %>
             </div>
             <label><%= en ? 'Embed description' : 'Mô tả Embed' %><textarea id="rr-description" rows="3" maxlength="4000" placeholder="<%= en ? 'React to assign a role, unreact to remove it' : 'React để lấy và bỏ react để gỡ role' %>"></textarea></label>
             <label><%= en ? 'Role list field heading' : 'Tiêu đề mục danh sách' %><input type="text" id="rr-field-title" maxlength="256" value="React to this message to assign yourself roles"></label>
+            <label class="checkbox-row"><input type="checkbox" id="rr-show-counts" checked> <%= en ? 'Show live member count next to each role (auto-updates)' : 'Hiển thị số lượng thành viên đang giữ từng vai trò (tự động cập nhật)' %></label>
             <div class="fields-grid">
               <label><%= en ? 'Target channel' : 'Kênh đăng bảng' %><select id="rr-channel" data-channel="text"><option value=""><%= en ? 'Select text channel' : 'Chọn kênh văn bản' %></option></select></label>
               <label><%= en ? 'Message ID (blank for new)' : 'ID tin nhắn (để trống nếu gửi mới)' %><input type="text" id="rr-message-id" placeholder="<%= en ? 'Auto-filled after publish' : 'Tự động điền sau khi đăng' %>"></label>

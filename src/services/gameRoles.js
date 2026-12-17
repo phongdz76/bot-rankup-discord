@@ -92,11 +92,11 @@ export async function applyGameRoles(interaction) {
         selected.some(id => !games.roles.some(role => role.roleId === id)) || (games.mode === 'single' && selected.length > 1)) {
         throw new SettingsError('Lựa chọn game không hợp lệ.');
       }
-      await guild.roles.fetch();
-      signal.throwIfAborted();
-      const me = await guild.members.fetchMe({ force: true });
-      signal.throwIfAborted();
-      const member = await guild.members.fetch({ user: interaction.user.id, force: true });
+      const [, me, member] = await Promise.all([
+        guild.roles.fetch(),
+        guild.members.fetchMe({ force: true }),
+        guild.members.fetch({ user: interaction.user.id, force: true }),
+      ]);
       signal.throwIfAborted();
       await validateGameRoleResources(guild, settings, me);
       if (gameRoleSignature(await getGuildConfig(guild.id)) !== gameRoleSignature(settings)) {
@@ -104,11 +104,15 @@ export async function applyGameRoles(interaction) {
       }
       const changes = games.roles.filter(role => member.roles.cache.has(role.roleId) !== selected.includes(role.roleId))
         .sort((a, b) => Number(selected.includes(b.roleId)) - Number(selected.includes(a.roleId)));
-      for (const role of changes) {
+      if (changes.length) {
         signal.throwIfAborted();
-        // PUT/DELETE riêng từng role: không ghi đè toàn bộ role của thành viên.
-        await gameRequest(guild, `/guilds/${guild.id}/members/${member.id}/roles/${role.roleId}`,
-          selected.includes(role.roleId) ? 'PUT' : 'DELETE', signal);
+        // Chạy song song từng PUT/DELETE riêng lẻ để hoàn tất kịp hạn 2.2s của tương tác HTTP mà không ghi đè role khác.
+        await Promise.all(changes.map(role => gameRequest(
+          guild,
+          `/guilds/${guild.id}/members/${member.id}/roles/${role.roleId}`,
+          selected.includes(role.roleId) ? 'PUT' : 'DELETE',
+          signal,
+        )));
       }
       return { ...gameRoleMenu(settings, selected), content: '✅ Đã cập nhật role game của bạn.\n' + gameRoleMenu(settings, selected).content };
     });

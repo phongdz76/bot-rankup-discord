@@ -174,8 +174,9 @@ function createMockGuild() {
     },
     members: {
       me: botMember,
+      cache: new Collection([[userId, member]]),
       fetchMe: async () => botMember,
-      fetch: async id => (id === userId ? member : id === botUserId ? botMember : null),
+      fetch: async id => (!id ? guild.members.cache : id === userId ? member : id === botUserId ? botMember : null),
     },
   };
   member.guild = guild;
@@ -215,18 +216,20 @@ test('reaction roles parse custom/unicode emojis, publish embed with reactions, 
   const posted = sentMessages.get(published.panel.messageId);
   assert.deepEqual(posted.reactions, ['1338204471020486716', '🎮']);
 
-  // React with first emoji -> gets role1
+  // React with first emoji -> gets role1 and updates live member count in embed
   await handleReactionRoleChange({ message: posted, emoji: { id: '1338204471020486716', name: 'e' } }, member.user, true);
   assert(member.roles.cache.has(role1Id));
+  assert.match(posted.payload.embeds[0].data.fields[0].value, /\*\*1\*\* thành viên/);
 
   // React with second emoji in single mode -> gets role2 and removes role1
   await handleReactionRoleChange({ message: posted, emoji: { id: null, name: '🎮' } }, member.user, true);
   assert(member.roles.cache.has(role2Id));
   assert(!member.roles.cache.has(role1Id));
 
-  // Unreact second emoji -> removes role2
+  // Unreact second emoji -> removes role2 and resets count to 0
   await handleReactionRoleChange({ message: posted, emoji: { id: null, name: '🎮' } }, member.user, false);
   assert(!member.roles.cache.has(role2Id));
+  assert(!posted.payload.embeds[0].data.fields[0].value.includes('**1** thành viên'));
 });
 
 test('welcome/goodbye supports join roles, custom embed color/title/banner and test send', async () => {

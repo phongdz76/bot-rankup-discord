@@ -16,7 +16,7 @@ import { handleChatMessage } from '../core/chatXp.js';
 import { startVoiceXpTracker, handleVoiceStateUpdate } from '../core/voiceXp.js';
 import { handleMemberEvent } from '../core/welcome.js';
 import { syncClientGuilds, syncGuildMembersFromRoles, handleMemberRoleUpdate, handleMemberLeave, handleRoleRename, invalidateRoleSync } from './roleSync.js';
-import { handleReactionRoleChange } from './reactionRoles.js';
+import { handleReactionRoleChange, scheduleReactionRoleCountRefresh } from './reactionRoles.js';
 import { handleAutoModMessage } from './automod.js';
 import {
   logMessageDelete,
@@ -139,10 +139,18 @@ export async function initDiscordClient() {
     await handleMemberLeave(member);
     await handleMemberEvent(member, 'goodbye');
     await logMemberLeave(member);
+    const removedIds = [...(member.roles?.cache?.keys?.() || [])].filter(id => id !== member.guild?.id);
+    if (removedIds.length) scheduleReactionRoleCountRefresh(member.guild, removedIds);
   }));
   client.on(Events.GuildMemberUpdate, safeEvent(async (oldMember, newMember) => {
     await handleMemberRoleUpdate(oldMember, newMember);
     await logMemberRoleUpdate(oldMember, newMember);
+    if (oldMember && newMember?.guild) {
+      const oldIds = new Set(oldMember.roles?.cache?.keys?.() || []);
+      const newIds = new Set(newMember.roles?.cache?.keys?.() || []);
+      const diff = [...new Set([...oldIds, ...newIds])].filter(id => id !== newMember.guild.id && oldIds.has(id) !== newIds.has(id));
+      if (diff.length) scheduleReactionRoleCountRefresh(newMember.guild, diff);
+    }
   }));
   client.on(Events.GuildMemberAvailable, safeEvent(member => handleMemberRoleUpdate(null, member)));
   client.on(Events.GuildRoleUpdate, safeEvent(handleRoleRename));

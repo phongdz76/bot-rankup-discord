@@ -419,6 +419,7 @@
   const rrColor = document.querySelector('#rr-color');
   const rrDesc = document.querySelector('#rr-description');
   const rrFieldTitle = document.querySelector('#rr-field-title');
+  const rrShowCounts = document.querySelector('#rr-show-counts');
   const rrChannel = document.querySelector('#rr-channel');
   const rrMessageId = document.querySelector('#rr-message-id');
   const rrItemsBox = document.querySelector('#rr-items');
@@ -464,6 +465,7 @@
     rrColor.value = panel?.color || '#0099ff';
     rrDesc.value = panel?.description || '';
     rrFieldTitle.value = panel?.fieldTitle || 'React to this message to assign yourself roles';
+    rrShowCounts.checked = panel ? panel.showCounts !== false : true;
     rrChannel.value = panel?.channelId || '';
     rrMessageId.value = panel?.messageId || '';
     rrItemsBox.replaceChildren();
@@ -511,6 +513,7 @@
       color: rrColor.value.trim() || '#0099ff',
       description: rrDesc.value.trim(),
       fieldTitle: rrFieldTitle.value.trim(),
+      showCounts: rrShowCounts.checked,
       channelId: rrChannel.value || null,
       messageId: rrMessageId.value.trim() || null,
       items: [...rrItemsBox.querySelectorAll('.rr-item-row')].map(row => ({
