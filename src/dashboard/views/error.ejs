@@ -4,10 +4,10 @@
     <p class="eyebrow">Hutao-Chan</p>
     <h1><%= title %></h1>
     <p><%= message %></p>
-    <% if (typeof supportCode !== 'undefined') { %><p>Mã hỗ trợ: <code><%= supportCode %></code></p><% } %>
+    <% if (typeof supportCode !== 'undefined') { %><p><%= t('servers.supportCode') %> <code><%= supportCode %></code></p><% } %>
     <div class="actions centered-actions">
-      <a class="button secondary" href="/">Về trang chủ</a>
-      <% if (typeof retryPath !== 'undefined') { %><a class="button primary" href="<%= retryPath %>">Thử lại →</a><% } else if (user) { %><a class="button primary" href="/servers">Máy chủ của tôi →</a><% } else if (dashboardEnabled) { %><a class="button primary" href="/auth/discord">Đăng nhập lại ↗</a><% } else { %><a class="button primary" href="/docs#faq">Xem hướng dẫn trợ giúp ↗</a><% } %>
+      <a class="button secondary" href="/"><%= t('error.home') %></a>
+      <% if (typeof retryPath !== 'undefined') { %><a class="button primary" href="<%= retryPath %>"><%= t('error.retry') %></a><% } else if (user) { %><a class="button primary" href="/servers"><%= t('error.myServers') %></a><% } else if (dashboardEnabled) { %><a class="button primary" href="/auth/discord"><%= t('error.relogin') %></a><% } else { %><a class="button primary" href="/docs#faq"><%= t('error.help') %></a><% } %>
     </div>
   </div>
 </main>

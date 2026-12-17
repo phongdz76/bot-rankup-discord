@@ -1,30 +1,37 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="<%= lang %>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hutao-Chan — bot cấp độ, role thưởng và chào mừng dành cho cộng đồng Discord của bạn.">
+  <meta name="description" content="<%= t('meta.description') %>">
   <meta name="csrf-token" content="<%= csrf %>">
   <title><%= title %> · Hutao-Chan</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preload" href="/assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css?v=3">
-  <link rel="stylesheet" href="/assets/css/style.css?v=17">
+  <link rel="stylesheet" href="/assets/css/style.css?v=19">
   <% if (typeof pageStyle !== 'undefined' && pageStyle === 'guide') { %><link rel="stylesheet" href="/assets/css/guide.css?v=3"><% } %>
-  <script src="/assets/js/app.js?v=12" defer></script>
+  <script src="/assets/js/i18n.js?v=1" defer></script>
+  <script src="/assets/js/app.js?v=14" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <a class="skip-link" href="#main"><%= t('skip.main') %></a>
   <header class="topbar">
-    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">✿</span><span>Hutao<span class="muted">-Chan</span><small>VÃNG SINH ĐƯỜNG</small></span></a>
-    <nav aria-label="Điều hướng chính" class="<%= user ? 'nav-signed-in' : 'nav-guest' %>">
-      <a href="/docs" class="header-action">Hướng dẫn</a>
-      <% if (user) { %>
-        <a href="/servers" class="header-action">Máy chủ của tôi</a>
-        <form action="/auth/logout" method="post" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="header-action" type="submit">Đăng xuất</button></form>
-      <% } else { %>
-        <a href="/auth/discord" class="header-action">Đăng nhập Discord <span aria-hidden="true">↗</span></a>
-      <% } %>
-    </nav>
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">✿</span><span>Hutao<span class="muted">-Chan</span><small><%= t('brand.sub') %></small></span></a>
+    <div class="topbar-controls">
+      <div class="lang-switcher" role="group" aria-label="<%= t('nav.langLabel') %>">
+        <a href="/lang/vi?returnTo=<%= encodeURIComponent(currentPath) %>" class="lang-btn <%= lang === 'vi' ? 'active' : '' %>" hreflang="vi" aria-current="<%= lang === 'vi' ? 'true' : 'false' %>">VI</a>
+        <a href="/lang/en?returnTo=<%= encodeURIComponent(currentPath) %>" class="lang-btn <%= lang === 'en' ? 'active' : '' %>" hreflang="en" aria-current="<%= lang === 'en' ? 'true' : 'false' %>">EN</a>
+      </div>
+      <nav aria-label="<%= t('nav.label') %>" class="<%= user ? 'nav-signed-in' : 'nav-guest' %>">
+        <a href="/docs" class="header-action"><%= t('nav.docs') %></a>
+        <% if (user) { %>
+          <a href="/servers" class="header-action"><%= t('nav.servers') %></a>
+          <form action="/auth/logout" method="post" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="header-action" type="submit"><%= t('nav.logout') %></button></form>
+        <% } else { %>
+          <a href="/auth/discord" class="header-action"><%= t('nav.login') %> <span aria-hidden="true">↗</span></a>
+        <% } %>
+      </nav>
+    </div>
   </header>

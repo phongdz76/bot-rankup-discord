@@ -1,6 +1,7 @@
 import {
   Client,
   GatewayIntentBits,
+  Partials,
   RateLimitError,
   Collection,
   Events,
@@ -15,12 +16,23 @@ import { handleChatMessage } from '../core/chatXp.js';
 import { startVoiceXpTracker, handleVoiceStateUpdate } from '../core/voiceXp.js';
 import { handleMemberEvent } from '../core/welcome.js';
 import { syncClientGuilds, syncGuildMembersFromRoles, handleMemberRoleUpdate, handleMemberLeave, handleRoleRename, invalidateRoleSync } from './roleSync.js';
+import { handleReactionRoleChange } from './reactionRoles.js';
+import { handleAutoModMessage } from './automod.js';
+import {
+  logMessageDelete,
+  logMessageUpdate,
+  logMemberJoin,
+  logMemberLeave,
+  logMemberRoleUpdate,
+  logVoiceStateUpdate,
+} from './logging.js';
 import * as rankCommand from '../commands/rank.js';
 import * as leaderboardCommand from '../commands/leaderboard.js';
 import * as helpCommand from '../commands/help.js';
 import * as setupCommand from '../commands/setup.js';
 import * as profileCommand from '../commands/profile.js';
 import * as gamesCommand from '../commands/games.js';
+import * as modCommand from '../commands/mod.js';
 import { handleGameRoleInteraction } from './gameRoles.js';
 import { registerCommandsOnce } from './commandRegistry.js';
 
@@ -33,8 +45,16 @@ export const client = new Client({
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
     GatewayIntentBits.GuildVoiceStates,
-    GatewayIntentBits.GuildMembers
-  ]
+    GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildMessageReactions,
+    GatewayIntentBits.GuildModeration,
+  ],
+  partials: [
+    Partials.Message,
+    Partials.Channel,
+    Partials.Reaction,
+    Partials.GuildMember,
+  ],
 });
 
 client.httpDiagnostics = attachDiscordHttpDiagnostics(client.rest);
@@ -53,6 +73,7 @@ client.commands.set(helpCommand.data.name, helpCommand);
 client.commands.set(setupCommand.data.name, setupCommand);
 client.commands.set(profileCommand.data.name, profileCommand);
 client.commands.set(gamesCommand.data.name, gamesCommand);
+client.commands.set(modCommand.data.name, modCommand);
 
 /**
  * Đăng ký Slash Commands với Discord API
@@ -95,24 +116,42 @@ export async function initDiscordClient() {
     });
   });
 
-  // Sự kiện nhận tin nhắn mới
-  client.on(Events.MessageCreate, async (message) => {
-    await handleChatMessage(message);
-  });
-
   const safeEvent = handler => (...args) => Promise.resolve(handler(...args))
     .catch(error => console.error('[Discord event]', error.message));
-  client.on(Events.GuildMemberAdd, safeEvent(member => handleMemberEvent(member, 'welcome')));
+
+  // Sự kiện nhận tin nhắn mới: AutoMod trước, không vi phạm mới cộng Chat XP
+  client.on(Events.MessageCreate, safeEvent(async (message) => {
+    const blocked = await handleAutoModMessage(message);
+    if (blocked) return;
+    await handleChatMessage(message);
+  }));
+
+  client.on(Events.MessageDelete, safeEvent(logMessageDelete));
+  client.on(Events.MessageUpdate, safeEvent(logMessageUpdate));
+  client.on(Events.MessageReactionAdd, safeEvent((reaction, user) => handleReactionRoleChange(reaction, user, true)));
+  client.on(Events.MessageReactionRemove, safeEvent((reaction, user) => handleReactionRoleChange(reaction, user, false)));
+
+  client.on(Events.GuildMemberAdd, safeEvent(async member => {
+    await handleMemberEvent(member, 'welcome');
+    await logMemberJoin(member);
+  }));
   client.on(Events.GuildMemberRemove, safeEvent(async member => {
     await handleMemberLeave(member);
     await handleMemberEvent(member, 'goodbye');
+    await logMemberLeave(member);
   }));
-  client.on(Events.GuildMemberUpdate, safeEvent(handleMemberRoleUpdate));
+  client.on(Events.GuildMemberUpdate, safeEvent(async (oldMember, newMember) => {
+    await handleMemberRoleUpdate(oldMember, newMember);
+    await logMemberRoleUpdate(oldMember, newMember);
+  }));
   client.on(Events.GuildMemberAvailable, safeEvent(member => handleMemberRoleUpdate(null, member)));
   client.on(Events.GuildRoleUpdate, safeEvent(handleRoleRename));
   client.on(Events.GuildCreate, safeEvent(syncGuildMembersFromRoles));
   client.on(Events.GuildDelete, guild => invalidateRoleSync(guild.id));
-  client.on(Events.VoiceStateUpdate, safeEvent(handleVoiceStateUpdate));
+  client.on(Events.VoiceStateUpdate, safeEvent(async (oldState, newState) => {
+    await handleVoiceStateUpdate(oldState, newState);
+    await logVoiceStateUpdate(oldState, newState);
+  }));
 
   // Sự kiện tương tác Slash Command
   client.on(Events.InteractionCreate, async (interaction) => {

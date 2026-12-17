@@ -24,7 +24,7 @@ export const config = {
   roles: Object.fromEntries([0, 5, 15, 30].map(level => [
     `lvl${level}`, snowflake(process.env[`ROLE_LVL${level}_ID`]),
   ])),
-  theme: { color: '#b31e1e', footerText: 'Vãng Sinh Đường đời thứ 77 • Hutao-Chan' },
+  theme: { color: '#b31e1e', footerText: 'phong love hutao chan' },
 };
 
 export function getDashboardConfigurationIssues(settings = config) {
@@ -47,12 +47,42 @@ export function getDefaultGuildConfig(guildId) {
     guildId, levelMode: roleRewards.length ? 'role_mapping' : 'unlimited',
     levelUpChannelId: legacy ? config.levelUpChannelId || null : null, roleRewards, roleBaselines: [],
     welcome: {
-      enabled: false, channelId: null, useEmbed: true,
+      enabled: false, channelId: null, useEmbed: true, title: '', color: '', imageUrl: '',
       message: '🎊 Chào mừng {user} đã gia nhập **{server}**! Bạn là thành viên thứ **#{memberCount}**. Hãy bắt đầu trò chuyện để tích lũy kinh nghiệm nhé~',
     },
     goodbye: {
-      enabled: false, channelId: null, useEmbed: true,
+      enabled: false, channelId: null, useEmbed: true, title: '', color: '', imageUrl: '',
       message: '👋 **{username}** đã rời khỏi **{server}**. Tạm biệt và hẹn gặp lại~',
+    },
+    joinRoles: [],
+    autoMod: {
+      enabled: false,
+      blockInvites: false,
+      blockLinks: false,
+      allowedDomains: [],
+      badWords: [],
+      spamEnabled: false,
+      spamMaxMessages: 5,
+      spamWindowSeconds: 5,
+      maxMentions: 0,
+      action: 'delete',
+      timeoutMinutes: 5,
+      ignoredChannels: [],
+      ignoredRoles: [],
+    },
+    logging: {
+      enabled: false,
+      channelId: null,
+      events: {
+        messageDelete: true,
+        messageEdit: true,
+        memberJoin: true,
+        memberLeave: true,
+        memberRoleUpdate: true,
+        voiceActivity: true,
+        moderation: true,
+      },
+      ignoredChannels: [],
     },
     xpSettings: {
       chat: { min: 10, max: 15, cooldownSeconds: 30 },
