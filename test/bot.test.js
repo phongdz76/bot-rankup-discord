@@ -583,7 +583,7 @@ test('OAuth diagnostics distinguish configuration, session and expired-code erro
 test('OAuth callback shows a support code and logs sanitized exchange diagnostics', async t => {
   const { client } = fixture();
   const failures = [];
-  const settings = { ...config, production: false,
+  const settings = { ...config, clientId: guildId, mongoUri: mongo.getUri(), production: false,
     dashboard: { clientSecret: 'test-client-secret', sessionSecret: '0123456789abcdef'.repeat(6), callbackUrl: 'http://localhost/auth/discord/callback' } };
   let exchangeError;
   t.mock.method(OAuth2.prototype, 'getOAuthAccessToken', function(code, params, done) { done(exchangeError); });
@@ -612,7 +612,7 @@ test('OAuth callback shows a support code and logs sanitized exchange diagnostic
 
 test('OAuth 429 pauses new authorization attempts across sessions instead of calling Discord again', async t => {
   const { client } = fixture();
-  const settings = { ...config, production: false,
+  const settings = { ...config, clientId: guildId, mongoUri: mongo.getUri(), production: false,
     dashboard: { clientSecret: 'test-client-secret', sessionSecret: '0123456789abcdef'.repeat(6), callbackUrl: 'http://localhost/auth/discord/callback' } };
   let exchanges = 0;
   t.mock.method(OAuth2.prototype, 'getOAuthAccessToken', function(code, params, done) {
@@ -721,7 +721,7 @@ test('browser: desktop/mobile layout, tabs, preview, save, roles, leaderboard an
     };
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error' && !message.text().includes('favicon')) errors.push(message.text()); });
+    page.on('console', message => { if (message.type() === 'error' && !message.text().includes('favicon') && !message.location()?.url?.includes('favicon')) errors.push(`${message.text()} (${message.location()?.url || ''})`); });
     await page.goto(base); await page.locator('h1').waitFor();
     await page.evaluate(() => document.fonts.ready);
     assert(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Be Vietnam Pro')));

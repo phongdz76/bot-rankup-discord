@@ -47,6 +47,7 @@ export function createWebApp({ client, settings = config, store, api = createDis
     });
   });
   app.use('/assets', express.static(fileURLToPath(new URL('./dashboard/public', import.meta.url)), { maxAge: '1h' }));
+  app.get('/favicon.ico', (req, res) => res.redirect(301, '/assets/favicon.svg'));
   app.use(express.json({ limit: '64kb' }));
   app.use(express.urlencoded({ extended: false, limit: '8kb' }));
   const enabled = dashboardEnabled(settings);
